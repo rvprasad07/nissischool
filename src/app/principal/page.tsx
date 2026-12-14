@@ -136,34 +136,34 @@ export default function PrincipalPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF6EE] text-[#2B1D12]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#011638]">
       <SiteHeader />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B92B27]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ED6A5A]">
               Principal Command Center
             </p>
-            <h1 className="font-heading mt-1 text-2xl font-bold text-[#2B1D12] sm:text-3xl">
+            <h1 className="font-heading mt-1 text-2xl font-bold text-[#011638] sm:text-3xl">
               Nissi School Operations Overview
             </h1>
-            <p className="mt-1 text-sm text-[#6B5847]">
+            <p className="mt-1 text-sm text-[#4A5B75]">
               Live sync across Staff Workspace and Parent Portal.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
               href="/staff"
-              className="rounded-full border border-[#D4A83C]/35 bg-white px-4 py-2 text-xs font-semibold text-[#2B1D12] hover:border-[#B92B27]"
+              className="rounded-full border border-[#00A5CF]/35 bg-white px-4 py-2 text-xs font-semibold text-[#011638] hover:border-[#ED6A5A]"
             >
               Open Staff View
             </Link>
             <button
               type="button"
               onClick={resetDemoData}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A83C]/35 bg-white px-4 py-2 text-xs font-semibold text-[#6B5847] hover:text-[#2B1D12]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#00A5CF]/35 bg-white px-4 py-2 text-xs font-semibold text-[#4A5B75] hover:text-[#011638]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset Demo Data
@@ -175,15 +175,15 @@ export default function PrincipalPage() {
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="glass-light rounded-2xl p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#6B5847]">
+              <span className="text-xs font-semibold text-[#4A5B75]">
                 Today&apos;s Student Attendance
               </span>
-              <Users className="h-4 w-4 text-[#B92B27]" />
+              <Users className="h-4 w-4 text-[#ED6A5A]" />
             </div>
-            <p className="font-heading mt-2 text-3xl font-bold text-[#2B1D12]">
+            <p className="font-heading mt-2 text-3xl font-bold text-[#011638]">
               {studentAttendancePct}%
             </p>
-            <p className="mt-1 text-xs text-[#6B5847]">
+            <p className="mt-1 text-xs text-[#4A5B75]">
               {data.students.filter((s) => s.presentToday).length} of{" "}
               {data.students.length} tracked students present
             </p>
@@ -191,18 +191,18 @@ export default function PrincipalPage() {
 
           <div className="glass-light rounded-2xl p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#6B5847]">
+              <span className="text-xs font-semibold text-[#4A5B75]">
                 Staff Present / Absent
               </span>
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             </div>
-            <p className="font-heading mt-2 text-3xl font-bold text-[#2B1D12]">
+            <p className="font-heading mt-2 text-3xl font-bold text-[#011638]">
               {staffPresentCount}{" "}
-              <span className="text-lg font-normal text-[#6B5847]">
+              <span className="text-lg font-normal text-[#4A5B75]">
                 / {data.staff.length - staffPresentCount} absent
               </span>
             </p>
-            <p className="mt-1 text-xs text-[#6B5847]">
+            <p className="mt-1 text-xs text-[#4A5B75]">
               {data.leaveRequests.filter((r) => r.status === "Pending").length}{" "}
               pending leave request(s)
             </p>
@@ -210,37 +210,37 @@ export default function PrincipalPage() {
 
           <div className="glass-light rounded-2xl p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#6B5847]">
+              <span className="text-xs font-semibold text-[#4A5B75]">
                 Overall Syllabus Coverage
               </span>
-              <BookOpen className="h-4 w-4 text-[#B92B27]" />
+              <BookOpen className="h-4 w-4 text-[#ED6A5A]" />
             </div>
-            <p className="font-heading mt-2 text-3xl font-bold text-[#2B1D12]">
+            <p className="font-heading mt-2 text-3xl font-bold text-[#011638]">
               {overallSyllabusPct}%
             </p>
-            <p className="mt-1 text-xs text-[#6B5847]">
+            <p className="mt-1 text-xs text-[#4A5B75]">
               Across {data.syllabus.length} active class subjects
             </p>
           </div>
 
           <div className="glass-light rounded-2xl p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#6B5847]">
+              <span className="text-xs font-semibold text-[#4A5B75]">
                 Upcoming Event Countdown
               </span>
-              <CalendarIcon className="h-4 w-4 text-[#B92B27]" />
+              <CalendarIcon className="h-4 w-4 text-[#ED6A5A]" />
             </div>
-            <p className="font-heading mt-2 text-3xl font-bold text-[#2B1D12]">
+            <p className="font-heading mt-2 text-3xl font-bold text-[#011638]">
               {daysUntilNextEvent} Days
             </p>
-            <p className="mt-1 truncate text-xs text-[#6B5847]">
+            <p className="mt-1 truncate text-xs text-[#4A5B75]">
               {nextEvent ? `${nextEvent.title} (${nextEvent.date})` : "No events"}
             </p>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="mt-8 border-b border-[#D4A83C]/30 pb-4">
+        <div className="mt-8 border-b border-[#00A5CF]/30 pb-4">
           <RubberSegment
             value={activeTab}
             onChange={(val) => setActiveTab(val as TabId)}
@@ -250,10 +250,10 @@ export default function PrincipalPage() {
               { value: "syllabus", label: "Syllabus Coverage" },
               { value: "calendar", label: "School Calendar" },
             ]}
-            trackColor="#EFE7D8"
-            thumbColor="#B92B27"
-            textColor="#2B1D12"
-            activeTextColor="#FAF6EE"
+            trackColor="#FFD5C2"
+            thumbColor="#ED6A5A"
+            textColor="#011638"
+            activeTextColor="#FFFFFF"
           />
         </div>
 
@@ -265,10 +265,10 @@ export default function PrincipalPage() {
                 <div key={member.id} className="glass-light rounded-2xl p-5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h2 className="text-base font-bold text-[#2B1D12]">
+                      <h2 className="text-base font-bold text-[#011638]">
                         {member.name}
                       </h2>
-                      <p className="text-xs text-[#6B5847]">{member.role}</p>
+                      <p className="text-xs text-[#4A5B75]">{member.role}</p>
                     </div>
                     <button
                       type="button"
@@ -283,34 +283,34 @@ export default function PrincipalPage() {
                     </button>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-[#FAF6EE] p-3 text-xs">
+                  <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-[#FFFFFF] p-3 text-xs">
                     <div>
-                      <span className="text-[#6B5847]">Periods Today</span>
-                      <p className="mt-0.5 font-bold text-[#2B1D12]">
+                      <span className="text-[#4A5B75]">Periods Today</span>
+                      <p className="mt-0.5 font-bold text-[#011638]">
                         {member.periodsToday} / {member.maxPeriods}
                       </p>
                     </div>
                     <div>
-                      <span className="text-[#6B5847]">Working Hours</span>
-                      <p className="mt-0.5 font-bold text-[#2B1D12]">
+                      <span className="text-[#4A5B75]">Working Hours</span>
+                      <p className="mt-0.5 font-bold text-[#011638]">
                         {member.workingHoursToday} hrs
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-3 text-xs text-[#6B5847]">
-                    <span className="font-semibold text-[#2B1D12]">Classes: </span>
+                  <div className="mt-3 text-xs text-[#4A5B75]">
+                    <span className="font-semibold text-[#011638]">Classes: </span>
                     {member.classes.join(", ")}
                   </div>
 
-                  <div className="mt-3 border-t border-[#D4A83C]/35 pt-3 text-xs">
-                    <span className="font-semibold text-[#2B1D12]">
+                  <div className="mt-3 border-t border-[#00A5CF]/35 pt-3 text-xs">
+                    <span className="font-semibold text-[#011638]">
                       Leave History:{" "}
                     </span>
                     {member.leaveHistory.length === 0 ? (
-                      <span className="text-[#6B5847]">No recent leave</span>
+                      <span className="text-[#4A5B75]">No recent leave</span>
                     ) : (
-                      <span className="text-[#6B5847]">
+                      <span className="text-[#4A5B75]">
                         {member.leaveHistory[0].date} —{" "}
                         {member.leaveHistory[0].reason} (
                         {member.leaveHistory[0].status})
@@ -323,20 +323,20 @@ export default function PrincipalPage() {
 
             {/* Leave Requests Queue */}
             <div className="glass-light rounded-2xl p-5">
-              <h3 className="font-heading text-base font-bold text-[#2B1D12]">
+              <h3 className="font-heading text-base font-bold text-[#011638]">
                 Staff Leave Requests
               </h3>
               <div className="mt-3 space-y-2.5">
                 {data.leaveRequests.map((req) => (
                   <div
                     key={req.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-4 py-3 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-3 text-xs"
                   >
                     <div>
-                      <span className="font-bold text-[#2B1D12]">
+                      <span className="font-bold text-[#011638]">
                         {req.staffName}
                       </span>{" "}
-                      <span className="text-[#6B5847]">
+                      <span className="text-[#4A5B75]">
                         • {req.date} — {req.reason}
                       </span>
                     </div>
@@ -344,7 +344,7 @@ export default function PrincipalPage() {
                       <button
                         type="button"
                         onClick={() => approveLeaveRequest(req.id)}
-                        className="rounded-full bg-[#2B1D12] px-3.5 py-1.5 font-semibold text-white"
+                        className="rounded-full bg-[#011638] px-3.5 py-1.5 font-semibold text-white"
                       >
                         Approve Leave
                       </button>
@@ -365,24 +365,24 @@ export default function PrincipalPage() {
           <div className="mt-6 space-y-6">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <div className="glass-light rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#2B1D12]">
-                  <Award className="h-4 w-4 text-[#B92B27]" />
+                <div className="flex items-center gap-2 text-sm font-bold text-[#011638]">
+                  <Award className="h-4 w-4 text-[#ED6A5A]" />
                   Top Performers
                 </div>
                 <div className="mt-3 space-y-2.5">
                   {topPerformers.map((stu, idx) => (
                     <div
                       key={stu.id}
-                      className="flex items-center justify-between rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-4 py-3 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-3 text-xs"
                     >
                       <div>
-                        <span className="font-bold text-[#B92B27]">
+                        <span className="font-bold text-[#ED6A5A]">
                           #{idx + 1}{" "}
                         </span>
-                        <span className="font-bold text-[#2B1D12]">
+                        <span className="font-bold text-[#011638]">
                           {stu.name}
                         </span>{" "}
-                        <span className="text-[#6B5847]">({stu.grade})</span>
+                        <span className="text-[#4A5B75]">({stu.grade})</span>
                       </div>
                       <span className="font-bold text-emerald-700">
                         {stu.avg}% Avg
@@ -393,13 +393,13 @@ export default function PrincipalPage() {
               </div>
 
               <div className="glass-light rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#2B1D12]">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#011638]">
                   <AlertCircle className="h-4 w-4 text-amber-600" />
                   Students Needing Extra Help
                 </div>
                 <div className="mt-3 space-y-2.5">
                   {needsSupport.length === 0 ? (
-                    <p className="text-xs text-[#6B5847]">
+                    <p className="text-xs text-[#4A5B75]">
                       All students are currently above 75% average!
                     </p>
                   ) : (
@@ -409,10 +409,10 @@ export default function PrincipalPage() {
                         className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 text-xs"
                       >
                         <div>
-                          <span className="font-bold text-[#2B1D12]">
+                          <span className="font-bold text-[#011638]">
                             {stu.name}
                           </span>{" "}
-                          <span className="text-[#6B5847]">
+                          <span className="text-[#4A5B75]">
                             ({stu.grade}) — {stu.remarks}
                           </span>
                         </div>
@@ -428,12 +428,12 @@ export default function PrincipalPage() {
 
             {/* Full Student Table */}
             <div className="glass-light overflow-x-auto rounded-2xl p-5">
-              <h3 className="font-heading mb-4 text-base font-bold text-[#2B1D12]">
+              <h3 className="font-heading mb-4 text-base font-bold text-[#011638]">
                 Class-Wise Attendance & Test Results
               </h3>
               <table className="w-full min-w-[640px] text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#D4A83C]/35 text-[#6B5847]">
+                  <tr className="border-b border-[#00A5CF]/35 text-[#4A5B75]">
                     <th className="pb-2.5 font-semibold">Roll No</th>
                     <th className="pb-2.5 font-semibold">Student</th>
                     <th className="pb-2.5 font-semibold">Class</th>
@@ -442,16 +442,16 @@ export default function PrincipalPage() {
                     <th className="pb-2.5 font-semibold">Test Avg</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D4A83C]/35">
+                <tbody className="divide-y divide-[#00A5CF]/35">
                   {studentsWithAverage.map((stu) => (
                     <tr key={stu.id}>
-                      <td className="py-3 font-medium text-[#6B5847]">
+                      <td className="py-3 font-medium text-[#4A5B75]">
                         {stu.rollNo}
                       </td>
-                      <td className="py-3 font-bold text-[#2B1D12]">
+                      <td className="py-3 font-bold text-[#011638]">
                         {stu.name}
                       </td>
-                      <td className="py-3 text-[#6B5847]">{stu.grade}</td>
+                      <td className="py-3 text-[#4A5B75]">{stu.grade}</td>
                       <td className="py-3">
                         <span
                           className={`rounded-full px-2.5 py-0.5 font-semibold ${
@@ -463,10 +463,10 @@ export default function PrincipalPage() {
                           {stu.presentToday ? "Present" : "Absent"}
                         </span>
                       </td>
-                      <td className="py-3 font-semibold text-[#2B1D12]">
+                      <td className="py-3 font-semibold text-[#011638]">
                         {stu.attendancePercent}%
                       </td>
-                      <td className="py-3 font-bold text-[#B92B27]">
+                      <td className="py-3 font-bold text-[#ED6A5A]">
                         {stu.avg}%
                       </td>
                     </tr>
@@ -486,8 +486,8 @@ export default function PrincipalPage() {
                 onClick={() => setGradeFilter("All")}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                   gradeFilter === "All"
-                    ? "bg-[#2B1D12] text-white"
-                    : "border border-[#D4A83C]/35 bg-white text-[#6B5847]"
+                    ? "bg-[#011638] text-white"
+                    : "border border-[#00A5CF]/35 bg-white text-[#4A5B75]"
                 }`}
               >
                 All Classes
@@ -499,8 +499,8 @@ export default function PrincipalPage() {
                   onClick={() => setGradeFilter(g)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                     gradeFilter === g
-                      ? "bg-[#2B1D12] text-white"
-                      : "border border-[#D4A83C]/35 bg-white text-[#6B5847]"
+                      ? "bg-[#011638] text-white"
+                      : "border border-[#00A5CF]/35 bg-white text-[#4A5B75]"
                   }`}
                 >
                   {g}
@@ -513,10 +513,10 @@ export default function PrincipalPage() {
                 <div key={item.id} className="glass-light rounded-2xl p-5">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-semibold text-[#B92B27]">
+                      <span className="text-xs font-semibold text-[#ED6A5A]">
                         {item.grade}
                       </span>
-                      <h3 className="text-sm font-bold text-[#2B1D12]">
+                      <h3 className="text-sm font-bold text-[#011638]">
                         {item.subject}
                       </h3>
                     </div>
@@ -526,18 +526,18 @@ export default function PrincipalPage() {
                         progress={item.coveragePercent / 100}
                         size={30}
                       />
-                      <span className="font-heading text-lg font-bold text-[#2B1D12]">
+                      <span className="font-heading text-lg font-bold text-[#011638]">
                         {item.coveragePercent}%
                       </span>
                     </div>
                   </div>
-                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#FAF6EE]">
+                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#FFFFFF]">
                     <div
-                      className="h-full rounded-full bg-[#B92B27] transition-all duration-300"
+                      className="h-full rounded-full bg-[#ED6A5A] transition-all duration-300"
                       style={{ width: `${item.coveragePercent}%` }}
                     />
                   </div>
-                  <div className="mt-2.5 flex items-center justify-between text-xs text-[#6B5847]">
+                  <div className="mt-2.5 flex items-center justify-between text-xs text-[#4A5B75]">
                     <span>Last topic: {item.lastTopic}</span>
                     <span className="inline-flex items-center gap-1">
                       <Clock className="h-3 w-3" />
@@ -557,12 +557,12 @@ export default function PrincipalPage() {
               onSubmit={handleCalendarSubmit}
               className="glass-light h-fit rounded-2xl p-5 lg:col-span-5"
             >
-              <h2 className="font-heading text-base font-bold text-[#2B1D12]">
+              <h2 className="font-heading text-base font-bold text-[#011638]">
                 {editingId ? "Edit School Event" : "Add Holiday or School Event"}
               </h2>
               <div className="mt-4 space-y-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1D12]">
+                  <label className="block text-xs font-semibold text-[#011638]">
                     Event Title
                   </label>
                   <input
@@ -571,12 +571,12 @@ export default function PrincipalPage() {
                     value={evTitle}
                     onChange={(e) => setEvTitle(e.target.value)}
                     placeholder="e.g. Science Fair / PTM / Holiday"
-                    className="mt-1 w-full rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3.5 py-2.5 text-sm outline-none focus:border-[#B92B27]"
+                    className="mt-1 w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#2B1D12]">
+                    <label className="block text-xs font-semibold text-[#011638]">
                       Date
                     </label>
                     <input
@@ -584,11 +584,11 @@ export default function PrincipalPage() {
                       required
                       value={evDate}
                       onChange={(e) => setEvDate(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3 py-2.5 text-sm outline-none focus:border-[#B92B27]"
+                      className="mt-1 w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#2B1D12]">
+                    <label className="block text-xs font-semibold text-[#011638]">
                       Category
                     </label>
                     <select
@@ -596,7 +596,7 @@ export default function PrincipalPage() {
                       onChange={(e) =>
                         setEvCategory(e.target.value as CalendarEvent["category"])
                       }
-                      className="mt-1 w-full rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3 py-2.5 text-sm outline-none focus:border-[#B92B27]"
+                      className="mt-1 w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
                     >
                       <option value="PTM">PTM</option>
                       <option value="Holiday">Holiday</option>
@@ -606,7 +606,7 @@ export default function PrincipalPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1D12]">
+                  <label className="block text-xs font-semibold text-[#011638]">
                     Short Note for Parents
                   </label>
                   <textarea
@@ -614,15 +614,15 @@ export default function PrincipalPage() {
                     value={evDesc}
                     onChange={(e) => setEvDesc(e.target.value)}
                     placeholder="Timings or instructions..."
-                    className="mt-1 w-full rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3.5 py-2 text-sm outline-none focus:border-[#B92B27]"
+                    className="mt-1 w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3.5 py-2 text-sm outline-none focus:border-[#ED6A5A]"
                   />
                 </div>
                 <div className="flex gap-2">
                   <button
                     type="submit"
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#2B1D12] py-2.5 text-xs font-semibold text-white"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#011638] py-2.5 text-xs font-semibold text-white"
                   >
-                    <Plus className="h-4 w-4 text-[#B92B27]" />
+                    <Plus className="h-4 w-4 text-[#ED6A5A]" />
                     {editingId ? "Save Changes" : "Add to Calendar"}
                   </button>
                   {editingId && (
@@ -633,7 +633,7 @@ export default function PrincipalPage() {
                         setEvTitle("");
                         setEvDesc("");
                       }}
-                      className="rounded-full border border-[#D4A83C]/35 px-4 py-2.5 text-xs font-semibold text-[#6B5847]"
+                      className="rounded-full border border-[#00A5CF]/35 px-4 py-2.5 text-xs font-semibold text-[#4A5B75]"
                     >
                       Cancel
                     </button>
@@ -650,26 +650,26 @@ export default function PrincipalPage() {
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-[#FAF6EE] border border-[#D4A83C]/35 px-2.5 py-0.5 text-[11px] font-semibold text-[#B92B27]">
+                      <span className="rounded-full bg-[#FFFFFF] border border-[#00A5CF]/35 px-2.5 py-0.5 text-[11px] font-semibold text-[#ED6A5A]">
                         {ev.category}
                       </span>
-                      <span className="text-xs font-semibold text-[#6B5847]">
+                      <span className="text-xs font-semibold text-[#4A5B75]">
                         {ev.date}
                       </span>
                     </div>
-                    <h3 className="mt-1 text-sm font-bold text-[#2B1D12]">
+                    <h3 className="mt-1 text-sm font-bold text-[#011638]">
                       {ev.title}
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#6B5847]">
+                    <p className="mt-0.5 text-xs text-[#4A5B75]">
                       {ev.description}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => startEditEvent(ev)}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#D4A83C]/35 bg-[#FAF6EE] px-3 py-1.5 text-xs font-semibold text-[#2B1D12]"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#011638]"
                   >
-                    <Edit3 className="h-3.5 w-3.5 text-[#B92B27]" />
+                    <Edit3 className="h-3.5 w-3.5 text-[#ED6A5A]" />
                     Edit
                   </button>
                 </div>

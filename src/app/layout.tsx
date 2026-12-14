@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#B92B27",
+  themeColor: "#011638",
   width: "device-width",
   initialScale: 1,
 };
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plusJakarta.variable} ${nunito.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF6EE] text-[#2B1D12] selection:bg-[#D4A83C]/30 selection:text-[#2B1D12]">
+      <body className="min-h-full flex flex-col bg-[#FFFFFF] text-[#011638] selection:bg-[#00A5CF]/20 selection:text-[#011638]">
         <IntroLoader />
         <Providers>
           <div className="flex-1 pb-24 md:pb-0">{children}</div>

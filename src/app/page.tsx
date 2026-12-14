@@ -262,7 +262,7 @@ export default function HomePage() {
   const stage = ACADEMICS_DATA[activeStage];
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-[#FAF6EE] text-[#2B1D12]">
+    <div ref={containerRef} className="min-h-screen bg-[#FFFFFF] text-[#011638]">
       <SiteHeader />
 
       {/* SECTION 1 — FULL-BLEED HERO (min-h-screen w-full) */}
@@ -279,12 +279,12 @@ export default function HomePage() {
               {/* Top recognition pill wrapped in GlassSurface */}
               <div className="gsap-hero-stagger mb-5 inline-block">
                 <GlassSurface refraction={true} className="px-4 py-1.5">
-                  <div className="inline-flex flex-wrap items-center gap-2 text-xs font-semibold text-[#FAF6EE]">
-                    <span className="h-2 w-2 rounded-full bg-[#D4A83C]" />
+                  <div className="inline-flex flex-wrap items-center gap-2 text-xs font-semibold text-[#FFFFFF]">
+                    <span className="h-2 w-2 rounded-full bg-[#00A5CF]" />
                     <span>Govt. of AP Recognised</span>
-                    <span className="text-[#D4A83C]">•</span>
+                    <span className="text-[#00A5CF]">•</span>
                     <span>{SCHOOL_INFO.recognition}</span>
-                    <span className="text-[#D4A83C]">•</span>
+                    <span className="text-[#00A5CF]">•</span>
                     <span>UDISE: {SCHOOL_INFO.udise}</span>
                   </div>
                 </GlassSurface>
@@ -292,12 +292,12 @@ export default function HomePage() {
 
               <h1 className="gsap-hero-stagger text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
                 Nissi School —{" "}
-                <span className="text-[#D4A83C]">
+                <span className="text-[#00A5CF]">
                   Preparing Your Child for Tomorrow
                 </span>
               </h1>
 
-              <p className="gsap-hero-stagger mt-3 text-base font-bold tracking-wide text-[#FAF6EE] sm:text-lg">
+              <p className="gsap-hero-stagger mt-3 text-base font-bold tracking-wide text-[#FFFFFF] sm:text-lg">
                 We Trust in God • Love &amp; Care
               </p>
 
@@ -312,14 +312,14 @@ export default function HomePage() {
                 <Magnet>
                   <a href="#academics" data-cursor="pointer">
                     <StarBorder
-                      backgroundColor="#2B1D12"
-                      color="#D4A83C"
-                      trailColor="#B92B27"
+                      backgroundColor="#011638"
+                      color="#00A5CF"
+                      trailColor="#ED6A5A"
                       sparkle={true}
                       hover="lap"
                     >
                       <span>Explore Campus</span>
-                      <ArrowRight className="h-4 w-4 text-[#D4A83C]" />
+                      <ArrowRight className="h-4 w-4 text-[#00A5CF]" />
                     </StarBorder>
                   </a>
                 </Magnet>
@@ -327,9 +327,9 @@ export default function HomePage() {
                 <Magnet>
                   <Link href="/login" data-cursor="pointer">
                     <StarBorder
-                      backgroundColor="#2B1D12"
-                      color="#D4A83C"
-                      trailColor="#B92B27"
+                      backgroundColor="#011638"
+                      color="#00A5CF"
+                      trailColor="#ED6A5A"
                       sparkle={true}
                       hover="lap"
                     >
@@ -343,16 +343,16 @@ export default function HomePage() {
                     type="button"
                     onClick={handleHeroInstall}
                     data-cursor="pointer"
-                    className="glass-dark inline-flex items-center gap-2 rounded-full border-[#D4A83C]/50 px-5 py-2.5 text-sm font-bold text-[#FAF6EE] transition-transform hover:scale-[1.02]"
+                    className="glass-dark inline-flex items-center gap-2 rounded-full border-[#00A5CF]/50 px-5 py-2.5 text-sm font-bold text-[#FFFFFF] transition-transform hover:scale-[1.02]"
                   >
-                    <Download className="h-4 w-4 text-[#D4A83C]" />
+                    <Download className="h-4 w-4 text-[#00A5CF]" />
                     {canInstall ? "Install App" : "Install Android App"}
                   </button>
                 )}
               </div>
 
               {installNote && (
-                <p className="mt-3 text-xs font-semibold text-[#D4A83C]">
+                <p className="mt-3 text-xs font-semibold text-[#00A5CF]">
                   {installNote}
                 </p>
               )}
@@ -368,7 +368,7 @@ export default function HomePage() {
                     className="gsap-trust-card glass-dark rounded-2xl p-4"
                   >
                     <div className="flex items-start gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D4A83C]/40 bg-white/10 text-[#D4A83C]">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#00A5CF]/40 bg-white/10 text-[#00A5CF]">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div>
@@ -389,7 +389,7 @@ export default function HomePage() {
       </section>
 
       {/* KINETIC BRAND STRIP (Between Hero & Academics) */}
-      <section className="border-y border-[#D4A83C]/30 bg-[#FAF6EE]">
+      <section className="border-y border-[#00A5CF]/30 bg-[#FFFFFF]">
         <ScrollVelocity
           texts={[
             "NISSI SCHOOL • PAKALA • WE TRUST IN GOD • LOVE & CARE •",
@@ -399,7 +399,7 @@ export default function HomePage() {
           fadeEdges={true}
           outlineAlternate={true}
           pauseOnHover={true}
-          color="#2B1D12"
+          color="#011638"
         />
       </section>
 
@@ -408,13 +408,13 @@ export default function HomePage() {
         <AnimatedContent distance={50} duration={0.7} stagger={0.08} once={true} blur={0}>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B92B27]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ED6A5A]">
                 Academics • Kindergarten to Class VII
               </p>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#2B1D12] sm:text-4xl">
+              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#011638] sm:text-4xl">
                 Clear Learning at Every Stage
               </h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#6B5847] sm:text-base">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4A5B75] sm:text-base">
                 Tap a stage below to see how we help every child build strong reading,
                 maths, science, and computer skills with confidence.
               </p>
@@ -430,10 +430,10 @@ export default function HomePage() {
                 { value: "primary", label: "Classes I – V" },
                 { value: "upper", label: "Classes VI – VII" },
               ]}
-              trackColor="#EFE7D8"
-              thumbColor="#B92B27"
-              textColor="#2B1D12"
-              activeTextColor="#FAF6EE"
+              trackColor="#FFD5C2"
+              thumbColor="#ED6A5A"
+              textColor="#011638"
+              activeTextColor="#FFFFFF"
             />
           </div>
         </AnimatedContent>
@@ -446,13 +446,13 @@ export default function HomePage() {
           className="glass-light mt-8 grid grid-cols-1 gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-12"
         >
           <div className="lg:col-span-7">
-            <span className="inline-block rounded-full border border-[#D4A83C]/40 bg-[#FAF6EE] px-3.5 py-1 text-xs font-bold text-[#B92B27]">
+            <span className="inline-block rounded-full border border-[#00A5CF]/40 bg-[#FFFFFF] px-3.5 py-1 text-xs font-bold text-[#ED6A5A]">
               {stage.badge}
             </span>
-            <h3 className="mt-4 text-2xl font-extrabold text-[#2B1D12] sm:text-3xl">
+            <h3 className="mt-4 text-2xl font-extrabold text-[#011638] sm:text-3xl">
               {stage.title}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#6B5847] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#4A5B75] sm:text-base">
               {stage.summary}
             </p>
 
@@ -460,7 +460,7 @@ export default function HomePage() {
               {stage.subjects.map((sub) => (
                 <span
                   key={sub}
-                  className="rounded-full border border-[#D4A83C]/35 bg-white/80 px-3 py-1 text-xs font-bold text-[#2B1D12]"
+                  className="rounded-full border border-[#00A5CF]/35 bg-white/80 px-3 py-1 text-xs font-bold text-[#011638]"
                 >
                   {sub}
                 </span>
@@ -471,10 +471,10 @@ export default function HomePage() {
               {stage.highlights.map((point) => (
                 <div
                   key={point}
-                  className="flex items-start gap-2.5 rounded-2xl border border-[#D4A83C]/25 bg-white/75 p-3.5 transition-transform hover:-translate-y-0.5"
+                  className="flex items-start gap-2.5 rounded-2xl border border-[#00A5CF]/25 bg-white/75 p-3.5 transition-transform hover:-translate-y-0.5"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B92B27]" />
-                  <span className="text-xs font-semibold leading-relaxed text-[#2B1D12] sm:text-sm">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ED6A5A]" />
+                  <span className="text-xs font-semibold leading-relaxed text-[#011638] sm:text-sm">
                     {point}
                   </span>
                 </div>
@@ -482,15 +482,15 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-2xl border border-[#D4A83C]/30 bg-white/70 p-6 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#00A5CF]/30 bg-white/70 p-6 lg:col-span-5">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#B92B27]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ED6A5A]">
                 Daily School Rhythm
               </p>
-              <p className="mt-3 text-sm font-bold leading-relaxed text-[#2B1D12]">
+              <p className="mt-3 text-sm font-bold leading-relaxed text-[#011638]">
                 {stage.rhythm}
               </p>
-              <p className="mt-4 text-xs leading-relaxed text-[#6B5847]">
+              <p className="mt-4 text-xs leading-relaxed text-[#4A5B75]">
                 Parents receive live daily homework, attendance updates, and term
                 progress cards right inside the Nissi Parent Portal.
               </p>
@@ -500,7 +500,7 @@ export default function HomePage() {
               <Link
                 href="/login"
                 data-cursor="pointer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#B92B27] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#96201D]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#ED6A5A] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#DC5646]"
               >
                 View Parent Portal
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -508,9 +508,9 @@ export default function HomePage() {
               <Link
                 href="/kids"
                 data-cursor="pointer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A83C]/40 bg-white px-4 py-2.5 text-xs font-bold text-[#2B1D12]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#00A5CF]/40 bg-white px-4 py-2.5 text-xs font-bold text-[#011638]"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#D4A83C]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#00A5CF]" />
                 Try Kids Zone
               </Link>
             </div>
@@ -522,13 +522,13 @@ export default function HomePage() {
       <section id="ncc" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <AnimatedContent distance={50} duration={0.7} stagger={0.08} once={true} blur={0}>
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B92B27]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ED6A5A]">
               12-Point NCC Character Training
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#2B1D12] sm:text-4xl">
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#011638] sm:text-4xl">
               Discipline, Fitness &amp; Civic Pride
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#6B5847] sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-[#4A5B75] sm:text-base">
               Our NCC program builds confident, respectful young citizens through 12
               practical life strengths practiced every week.
             </p>
@@ -550,16 +550,16 @@ export default function HomePage() {
                     fallbackSubtitle={item.title}
                     imgClassName="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="glass-dark absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-[#FAF6EE]">
+                  <span className="glass-dark absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-[#FFFFFF]">
                     {item.num}
                   </span>
                 </div>
 
                 <div className="p-4">
-                  <h3 className="text-base font-extrabold text-[#2B1D12]">
+                  <h3 className="text-base font-extrabold text-[#011638]">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#6B5847]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#4A5B75]">
                     {item.text}
                   </p>
                 </div>
@@ -573,13 +573,13 @@ export default function HomePage() {
       <section id="about" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <AnimatedContent distance={50} duration={0.7} stagger={0.08} once={true} blur={0}>
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B92B27]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ED6A5A]">
               About Nissi School
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#2B1D12] sm:text-4xl">
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#011638] sm:text-4xl">
               Our Goals, Values &amp; Leadership
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#6B5847] sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-[#4A5B75] sm:text-base">
               Guided by faith, joyful effort, and close partnership with every
               parent in Pakala.
             </p>
@@ -593,13 +593,13 @@ export default function HomePage() {
               const Icon = goal.icon;
               return (
                 <div key={goal.title} className="glass-light rounded-2xl p-5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B92B27]/10 text-[#B92B27]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ED6A5A]/10 text-[#ED6A5A]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-3 text-base font-extrabold text-[#2B1D12]">
+                  <h3 className="mt-3 text-base font-extrabold text-[#011638]">
                     {goal.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#6B5847]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#4A5B75]">
                     {goal.text}
                   </p>
                 </div>
@@ -612,7 +612,7 @@ export default function HomePage() {
         <AnimatedContent distance={50} duration={0.7} stagger={0.08} once={true} blur={0}>
           <div className="glass-light mt-8 grid grid-cols-1 items-center gap-8 rounded-3xl p-6 sm:p-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#D4A83C]/40">
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#00A5CF]/40">
                 <DropInImage
                   src="/images/correspondent.png"
                   alt="Correspondent M. Ganapathi"
@@ -624,14 +624,14 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-8">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B92B27]/10 px-3.5 py-1 text-xs font-bold text-[#B92B27]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ED6A5A]/10 px-3.5 py-1 text-xs font-bold text-[#ED6A5A]">
                 <Compass className="h-3.5 w-3.5" />
                 Correspondent&apos;s Vision
               </span>
-              <h3 className="mt-3 text-2xl font-extrabold text-[#2B1D12] sm:text-3xl">
+              <h3 className="mt-3 text-2xl font-extrabold text-[#011638] sm:text-3xl">
                 {SCHOOL_INFO.correspondent}
               </h3>
-              <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#6B5847] sm:text-base">
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#4A5B75] sm:text-base">
                 <p>
                   When we founded Nissi School in Pakala, our dream was simple:
                   children should walk into school with a smile, not fear. True
@@ -654,14 +654,14 @@ export default function HomePage() {
         <AnimatedContent distance={50} duration={0.7} stagger={0.08} once={true} blur={0}>
           <div className="glass-light mt-6 grid grid-cols-1 items-center gap-8 rounded-3xl p-6 sm:p-8 lg:grid-cols-12">
             <div className="order-2 lg:order-1 lg:col-span-8">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D4A83C]/20 px-3.5 py-1 text-xs font-bold text-[#2B1D12]">
-                <HeartHandshake className="h-3.5 w-3.5 text-[#B92B27]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00A5CF]/20 px-3.5 py-1 text-xs font-bold text-[#011638]">
+                <HeartHandshake className="h-3.5 w-3.5 text-[#ED6A5A]" />
                 Headmistress&apos;s Message
               </span>
-              <h3 className="mt-3 text-2xl font-extrabold text-[#2B1D12] sm:text-3xl">
+              <h3 className="mt-3 text-2xl font-extrabold text-[#011638] sm:text-3xl">
                 {SCHOOL_INFO.headmistress}
               </h3>
-              <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#6B5847] sm:text-base">
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#4A5B75] sm:text-base">
                 <p>
                   Every child learns at their own pace, and our job as teachers is
                   to notice each student&apos;s strengths and gently help where they
@@ -678,7 +678,7 @@ export default function HomePage() {
             </div>
 
             <div className="order-1 lg:order-2 lg:col-span-4">
-              <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#D4A83C]/40">
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#00A5CF]/40">
                 <DropInImage
                   src="/images/headmistress.png"
                   alt="Headmistress Shyba Mathew"
@@ -696,13 +696,13 @@ export default function HomePage() {
       <section id="gallery" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B92B27]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ED6A5A]">
               Campus Life
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#2B1D12] sm:text-4xl">
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#011638] sm:text-4xl">
               School Photo Gallery
             </h2>
-            <p className="mt-2 text-sm text-[#6B5847] sm:text-base">
+            <p className="mt-2 text-sm text-[#4A5B75] sm:text-base">
               Tap any photo to view it full-screen.
             </p>
           </div>
@@ -718,10 +718,10 @@ export default function HomePage() {
               { value: "Sports", label: "Sports" },
               { value: "Events", label: "Events" },
             ]}
-            trackColor="#EFE7D8"
-            thumbColor="#B92B27"
-            textColor="#2B1D12"
-            activeTextColor="#FAF6EE"
+            trackColor="#FFD5C2"
+            thumbColor="#ED6A5A"
+            textColor="#011638"
+            activeTextColor="#FFFFFF"
           />
         </div>
 
@@ -741,11 +741,11 @@ export default function HomePage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="mt-8 border-t border-[#D4A83C]/30 bg-[#2B1D12] text-[#FAF6EE]">
+      <footer className="mt-8 border-t border-[#00A5CF]/30 bg-[#011638] text-[#FFFFFF]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             <div className="md:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D4A83C]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00A5CF]">
                 Admissions Open • KG to Class VII
               </p>
               <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
@@ -762,7 +762,7 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="pointer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#2B1D12] transition-transform hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#011638] transition-transform hover:scale-[1.02]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp Enquiry
@@ -772,18 +772,18 @@ export default function HomePage() {
                   data-cursor="pointer"
                   className="glass-dark inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white"
                 >
-                  <Phone className="h-4 w-4 text-[#D4A83C]" />
+                  <Phone className="h-4 w-4 text-[#00A5CF]" />
                   Call {SCHOOL_INFO.phone}
                 </a>
               </div>
             </div>
 
             <div className="space-y-3 text-sm text-white/85 md:col-span-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#D4A83C]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#00A5CF]">
                 Campus Address
               </h3>
               <p className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4A83C]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#00A5CF]" />
                 <span>{SCHOOL_INFO.address}</span>
               </p>
               <p className="text-xs text-white/65">
@@ -794,23 +794,23 @@ export default function HomePage() {
             </div>
 
             <div className="space-y-2.5 text-sm md:col-span-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#D4A83C]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#00A5CF]">
                 School Portals
               </h3>
               <div className="flex flex-col gap-2 text-white/85">
-                <Link href="/login" className="hover:text-[#D4A83C]">
+                <Link href="/login" className="hover:text-[#00A5CF]">
                   Portal Login (Principal / Student / Parent)
                 </Link>
-                <Link href="/principal" className="hover:text-[#D4A83C]">
+                <Link href="/principal" className="hover:text-[#00A5CF]">
                   Principal Command Center
                 </Link>
-                <Link href="/staff" className="hover:text-[#D4A83C]">
+                <Link href="/staff" className="hover:text-[#00A5CF]">
                   Teacher Daily Workspace
                 </Link>
-                <Link href="/parent" className="hover:text-[#D4A83C]">
+                <Link href="/parent" className="hover:text-[#00A5CF]">
                   Parent Companion Portal
                 </Link>
-                <Link href="/kids" className="hover:text-[#D4A83C]">
+                <Link href="/kids" className="hover:text-[#00A5CF]">
                   Children&apos;s Play &amp; Future-Tech Hub
                 </Link>
               </div>

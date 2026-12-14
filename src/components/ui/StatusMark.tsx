@@ -49,7 +49,7 @@ export function StatusMark({
               cy={size / 2}
               r={radius}
               fill="none"
-              stroke="rgba(212, 168, 60, 0.25)"
+              stroke="rgba(0, 165, 207, 0.25)"
               strokeWidth={strokeWidth}
             />
             <circle
@@ -57,7 +57,7 @@ export function StatusMark({
               cy={size / 2}
               r={radius}
               fill="none"
-              stroke="#B92B27"
+              stroke="#00A5CF"
               strokeWidth={strokeWidth}
               strokeDasharray={circumference}
               strokeDashoffset={dashOffset}
@@ -71,7 +71,7 @@ export function StatusMark({
       {status === "pending" && (
         <span
           style={{ width: size, height: size }}
-          className="inline-flex items-center justify-center rounded-full border border-[#D4A83C]/40 bg-[#FAF6EE] text-[#6B5847]"
+          className="inline-flex items-center justify-center rounded-full border border-[#00A5CF]/40 bg-[#FFD5C2]/30 text-[#011638]"
         >
           <Clock className="h-3.5 w-3.5" />
         </span>
@@ -80,14 +80,14 @@ export function StatusMark({
       {status === "warning" && (
         <span
           style={{ width: size, height: size }}
-          className="inline-flex items-center justify-center rounded-full bg-amber-100 text-xs font-extrabold text-amber-800"
+          className="inline-flex items-center justify-center rounded-full bg-[#FFD5C2] text-xs font-extrabold text-[#ED6A5A]"
         >
           !
         </span>
       )}
 
       {label && (
-        <span className="text-xs font-semibold text-[#2B1D12]">{label}</span>
+        <span className="text-xs font-semibold text-[#011638]">{label}</span>
       )}
     </span>
   );

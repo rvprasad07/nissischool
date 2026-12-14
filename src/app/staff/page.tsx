@@ -108,19 +108,19 @@ export default function StaffWorkspacePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF6EE] text-[#2B1D12]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#011638]">
       <SiteHeader />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B92B27]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ED6A5A]">
               Teacher Daily Workspace
             </p>
-            <h1 className="font-heading mt-1 text-2xl font-bold text-[#2B1D12] sm:text-3xl">
+            <h1 className="font-heading mt-1 text-2xl font-bold text-[#011638] sm:text-3xl">
               Welcome, {currentTeacher.name}
             </h1>
-            <p className="mt-1 text-sm text-[#6B5847]">
+            <p className="mt-1 text-sm text-[#4A5B75]">
               {currentTeacher.role} • All updates sync live to Principal & Parent
               portals.
             </p>
@@ -128,13 +128,13 @@ export default function StaffWorkspacePage() {
           <div className="flex gap-2">
             <Link
               href="/principal"
-              className="rounded-full border border-[#D4A83C]/35 bg-white px-4 py-2 text-xs font-semibold text-[#2B1D12]"
+              className="rounded-full border border-[#00A5CF]/35 bg-white px-4 py-2 text-xs font-semibold text-[#011638]"
             >
               Principal View
             </Link>
             <Link
               href="/parent"
-              className="rounded-full border border-[#D4A83C]/35 bg-white px-4 py-2 text-xs font-semibold text-[#2B1D12]"
+              className="rounded-full border border-[#00A5CF]/35 bg-white px-4 py-2 text-xs font-semibold text-[#011638]"
             >
               Parent View
             </Link>
@@ -146,12 +146,12 @@ export default function StaffWorkspacePage() {
           <section className="glass-light rounded-3xl p-6 lg:col-span-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-[#B92B27]" />
-                <h2 className="font-heading text-lg font-bold text-[#2B1D12]">
+                <CheckCircle2 className="h-5 w-5 text-[#ED6A5A]" />
+                <h2 className="font-heading text-lg font-bold text-[#011638]">
                   1-Tap Class Attendance
                 </h2>
               </div>
-              <span className="text-xs font-semibold text-[#6B5847]">
+              <span className="text-xs font-semibold text-[#4A5B75]">
                 {data.students.filter((s) => s.presentToday).length}/
                 {data.students.length} Present
               </span>
@@ -161,13 +161,13 @@ export default function StaffWorkspacePage() {
               {data.students.map((student) => (
                 <div
                   key={student.id}
-                  className="flex items-center justify-between rounded-2xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-4 py-3"
+                  className="flex items-center justify-between rounded-2xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-3"
                 >
                   <div>
-                    <p className="text-sm font-bold text-[#2B1D12]">
+                    <p className="text-sm font-bold text-[#011638]">
                       {student.name}
                     </p>
-                    <p className="text-xs text-[#6B5847]">
+                    <p className="text-xs text-[#4A5B75]">
                       {student.grade} • {student.rollNo}
                     </p>
                   </div>
@@ -199,12 +199,12 @@ export default function StaffWorkspacePage() {
             {/* 2. Log Today's Period & Topic Taught */}
             <section className="glass-light rounded-3xl p-6">
               <div className="flex items-center gap-2">
-                <BookOpen className="h-5 w-5 text-[#B92B27]" />
-                <h2 className="font-heading text-lg font-bold text-[#2B1D12]">
+                <BookOpen className="h-5 w-5 text-[#ED6A5A]" />
+                <h2 className="font-heading text-lg font-bold text-[#011638]">
                   Log Today&apos;s Period & Topic Taught
                 </h2>
               </div>
-              <p className="mt-1 text-xs text-[#6B5847]">
+              <p className="mt-1 text-xs text-[#4A5B75]">
                 Automatically bumps syllabus coverage % in the Principal dashboard.
               </p>
 
@@ -213,7 +213,7 @@ export default function StaffWorkspacePage() {
                   <select
                     value={periodGrade}
                     onChange={(e) => setPeriodGrade(e.target.value as GradeLevel)}
-                    className="rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#B92B27]"
+                    className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
                   >
                     {GRADE_LEVELS.map((g) => (
                       <option key={g} value={g}>
@@ -224,7 +224,7 @@ export default function StaffWorkspacePage() {
                   <select
                     value={periodSubject}
                     onChange={(e) => setPeriodSubject(e.target.value as SubjectName)}
-                    className="rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#B92B27]"
+                    className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
                   >
                     {SUBJECTS.map((sub) => (
                       <option key={sub} value={sub}>
@@ -239,13 +239,13 @@ export default function StaffWorkspacePage() {
                   value={topicText}
                   onChange={(e) => setTopicText(e.target.value)}
                   placeholder="Topic taught today (e.g. Multiplying Fractions)"
-                  className="w-full rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-4 py-2.5 text-sm outline-none focus:border-[#B92B27]"
+                  className="w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
                 />
                 <div className="flex items-center justify-between gap-3">
                   <button
                     type="submit"
                     data-cursor="pointer"
-                    className="rounded-full bg-[#2B1D12] px-5 py-2.5 text-xs font-semibold text-white"
+                    className="rounded-full bg-[#011638] px-5 py-2.5 text-xs font-semibold text-white"
                   >
                     Log Period (+4% Syllabus)
                   </button>
@@ -261,8 +261,8 @@ export default function StaffWorkspacePage() {
             {/* 3. Post Daily Homework */}
             <section className="glass-light rounded-3xl p-6">
               <div className="flex items-center gap-2">
-                <ClipboardList className="h-5 w-5 text-[#B92B27]" />
-                <h2 className="font-heading text-lg font-bold text-[#2B1D12]">
+                <ClipboardList className="h-5 w-5 text-[#ED6A5A]" />
+                <h2 className="font-heading text-lg font-bold text-[#011638]">
                   Post Daily Homework
                 </h2>
               </div>
@@ -272,7 +272,7 @@ export default function StaffWorkspacePage() {
                   <select
                     value={hwGrade}
                     onChange={(e) => setHwGrade(e.target.value as GradeLevel)}
-                    className="rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#B92B27]"
+                    className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
                   >
                     {GRADE_LEVELS.map((g) => (
                       <option key={g} value={g}>
@@ -283,7 +283,7 @@ export default function StaffWorkspacePage() {
                   <select
                     value={hwSubject}
                     onChange={(e) => setHwSubject(e.target.value as SubjectName)}
-                    className="rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#B92B27]"
+                    className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
                   >
                     {SUBJECTS.map((sub) => (
                       <option key={sub} value={sub}>
@@ -298,15 +298,15 @@ export default function StaffWorkspacePage() {
                   value={hwNote}
                   onChange={(e) => setHwNote(e.target.value)}
                   placeholder="Write a clear homework note for students and parents..."
-                  className="w-full rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-4 py-2.5 text-sm outline-none focus:border-[#B92B27]"
+                  className="w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
                 />
                 <div className="flex items-center justify-between gap-3">
                   <button
                     type="submit"
                     data-cursor="pointer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#2B1D12] px-5 py-2.5 text-xs font-semibold text-white"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#011638] px-5 py-2.5 text-xs font-semibold text-white"
                   >
-                    <Send className="h-3.5 w-3.5 text-[#B92B27]" />
+                    <Send className="h-3.5 w-3.5 text-[#ED6A5A]" />
                     Publish Homework
                   </button>
                   {hwSaved && (
@@ -320,12 +320,12 @@ export default function StaffWorkspacePage() {
           {/* 4. Enter Test Marks */}
           <section className="glass-light rounded-3xl p-6 lg:col-span-6">
             <div className="flex items-center gap-2">
-              <Award className="h-5 w-5 text-[#B92B27]" />
-              <h2 className="font-heading text-lg font-bold text-[#2B1D12]">
+              <Award className="h-5 w-5 text-[#ED6A5A]" />
+              <h2 className="font-heading text-lg font-bold text-[#011638]">
                 Enter Test Marks
               </h2>
             </div>
-            <p className="mt-1 text-xs text-[#6B5847]">
+            <p className="mt-1 text-xs text-[#4A5B75]">
               Updates the student&apos;s live Progress Report in the Parent Portal.
             </p>
 
@@ -334,7 +334,7 @@ export default function StaffWorkspacePage() {
                 <select
                   value={markStudentId}
                   onChange={(e) => setMarkStudentId(e.target.value)}
-                  className="rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#B92B27]"
+                  className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
                 >
                   {data.students.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -345,7 +345,7 @@ export default function StaffWorkspacePage() {
                 <select
                   value={markSubject}
                   onChange={(e) => setMarkSubject(e.target.value as SubjectName)}
-                  className="rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#B92B27]"
+                  className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
                 >
                   {SUBJECTS.map((sub) => (
                     <option key={sub} value={sub}>
@@ -361,7 +361,7 @@ export default function StaffWorkspacePage() {
                   value={markScore}
                   onChange={(e) => setMarkScore(e.target.value)}
                   placeholder="Marks / 100"
-                  className="rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3 py-2.5 text-sm font-bold outline-none focus:border-[#B92B27]"
+                  className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-sm font-bold outline-none focus:border-[#ED6A5A]"
                 />
               </div>
 
@@ -369,7 +369,7 @@ export default function StaffWorkspacePage() {
                 <button
                   type="submit"
                   data-cursor="pointer"
-                  className="rounded-full bg-[#2B1D12] px-5 py-2.5 text-xs font-semibold text-white"
+                  className="rounded-full bg-[#011638] px-5 py-2.5 text-xs font-semibold text-white"
                 >
                   Save Test Mark
                 </button>
@@ -386,8 +386,8 @@ export default function StaffWorkspacePage() {
           <section className="glass-light rounded-3xl p-6 lg:col-span-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CalendarClock className="h-5 w-5 text-[#B92B27]" />
-                <h2 className="font-heading text-lg font-bold text-[#2B1D12]">
+                <CalendarClock className="h-5 w-5 text-[#ED6A5A]" />
+                <h2 className="font-heading text-lg font-bold text-[#011638]">
                   My Attendance & Leave Request
                 </h2>
               </div>
@@ -410,7 +410,7 @@ export default function StaffWorkspacePage() {
                   type="date"
                   value={leaveDate}
                   onChange={(e) => setLeaveDate(e.target.value)}
-                  className="rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#B92B27]"
+                  className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
                 />
                 <input
                   type="text"
@@ -418,7 +418,7 @@ export default function StaffWorkspacePage() {
                   value={leaveReason}
                   onChange={(e) => setLeaveReason(e.target.value)}
                   placeholder="Reason for leave"
-                  className="rounded-xl border border-[#D4A83C]/35 bg-[#FAF6EE] px-3.5 py-2.5 text-sm outline-none focus:border-[#B92B27]"
+                  className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
                 />
               </div>
 
@@ -426,7 +426,7 @@ export default function StaffWorkspacePage() {
                 <button
                   type="submit"
                   data-cursor="pointer"
-                  className="rounded-full border border-[#2B1D12] bg-white px-5 py-2 text-xs font-semibold text-[#2B1D12] hover:bg-[#2B1D12] hover:text-white"
+                  className="rounded-full border border-[#011638] bg-white px-5 py-2 text-xs font-semibold text-[#011638] hover:bg-[#011638] hover:text-white"
                 >
                   Submit Leave Request
                 </button>

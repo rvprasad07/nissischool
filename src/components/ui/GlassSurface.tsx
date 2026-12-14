@@ -27,14 +27,14 @@ export function GlassSurface({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-full border border-white/25 bg-[#2B1D12]/45 shadow-lg ${
+      className={`relative overflow-hidden rounded-full border border-[#00A5CF]/40 bg-[#011638]/55 shadow-lg ${
         allowRefraction ? "backdrop-blur-md" : "backdrop-blur-xs"
       } ${className}`}
     >
       {allowRefraction && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-[#D4A83C]/15"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#00A5CF]/15 via-transparent to-[#FFD5C2]/15"
         />
       )}
       <div className="relative z-10">{children}</div>

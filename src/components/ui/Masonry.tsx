@@ -88,7 +88,7 @@ export function Masonry({
               onMouseLeave={() => setHoveredId(null)}
               onClick={() => lightbox && setActiveIndex(idx)}
               data-cursor="pointer"
-              className={`group relative break-inside-avoid overflow-hidden border border-[#D4A83C]/30 bg-white shadow-sm transition-opacity duration-200 ${
+              className={`group relative break-inside-avoid overflow-hidden border border-[#00A5CF]/25 bg-white shadow-sm transition-opacity duration-200 ${
                 lightbox ? "cursor-pointer" : ""
               }`}
             >
@@ -108,14 +108,14 @@ export function Masonry({
 
               {captions !== "none" && (
                 <div
-                  className={`absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-[#2B1D12]/90 via-[#2B1D12]/50 to-transparent p-4 transition-opacity duration-200 ${
+                  className={`absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-[#011638]/90 via-[#011638]/55 to-transparent p-4 transition-opacity duration-200 ${
                     captions === "hover"
                       ? "opacity-0 group-hover:opacity-100"
                       : "opacity-100"
                   }`}
                 >
                   <div>
-                    <span className="glass-dark inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold text-[#D4A83C]">
+                    <span className="glass-dark inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold text-[#FFD5C2]">
                       {item.category}
                     </span>
                     <h3 className="mt-1 text-sm font-bold text-white">
@@ -142,7 +142,7 @@ export function Masonry({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveIndex(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#2B1D12]/80 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#011638]/80 p-4 backdrop-blur-sm"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
@@ -156,7 +156,7 @@ export function Masonry({
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close photo"
-                className="absolute right-6 top-6 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#2B1D12]/85 text-white hover:bg-[#B92B27]"
+                className="absolute right-6 top-6 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#011638]/85 text-white hover:bg-[#ED6A5A]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -175,7 +175,7 @@ export function Masonry({
                       type="button"
                       onClick={goPrev}
                       aria-label="Previous photo"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-[#2B1D12]/80 p-2 text-white hover:bg-[#B92B27]"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-[#011638]/80 p-2 text-white hover:bg-[#ED6A5A]"
                     >
                       <ArrowLeft className="h-4 w-4" />
                     </button>
@@ -183,7 +183,7 @@ export function Masonry({
                       type="button"
                       onClick={goNext}
                       aria-label="Next photo"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-[#2B1D12]/80 p-2 text-white hover:bg-[#B92B27]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-[#011638]/80 p-2 text-white hover:bg-[#ED6A5A]"
                     >
                       <ArrowRight className="h-4 w-4" />
                     </button>
@@ -192,14 +192,14 @@ export function Masonry({
               </div>
 
               <div className="p-3 sm:p-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#B92B27]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#00A5CF]">
                   {activeItem.category}
                 </span>
-                <h3 className="mt-1 text-lg font-extrabold text-[#2B1D12]">
+                <h3 className="mt-1 text-lg font-extrabold text-[#011638]">
                   {activeItem.title}
                 </h3>
                 {activeItem.caption && (
-                  <p className="mt-1 text-sm text-[#6B5847]">
+                  <p className="mt-1 text-sm text-[#4A5B75]">
                     {activeItem.caption}
                   </p>
                 )}

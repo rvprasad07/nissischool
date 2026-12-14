@@ -48,7 +48,7 @@ export function VideoSlot({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden bg-[#2B1D12] text-white ${className}`}
+      className={`relative w-full overflow-hidden bg-[#011638] text-white ${className}`}
     >
       {videoSrc ? (
         <video
@@ -66,23 +66,23 @@ export function VideoSlot({
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 20% 25%, rgba(212, 168, 60, 0.24), transparent 45%), radial-gradient(circle at 80% 75%, rgba(185, 43, 39, 0.28), transparent 52%), linear-gradient(135deg, #2B1D12 0%, #1F140C 55%, #3C2415 100%)",
+              "radial-gradient(circle at 20% 25%, rgba(0, 165, 207, 0.25), transparent 45%), radial-gradient(circle at 80% 75%, rgba(237, 106, 90, 0.25), transparent 52%), linear-gradient(135deg, #011638 0%, #02204F 55%, #011638 100%)",
           }}
         >
           <div
             className="absolute inset-0 opacity-[0.06]"
             style={{
               backgroundImage:
-                "linear-gradient(to right, #FAF6EE 1px, transparent 1px), linear-gradient(to bottom, #FAF6EE 1px, transparent 1px)",
+                "linear-gradient(to right, #FFFFFF 1px, transparent 1px), linear-gradient(to bottom, #FFFFFF 1px, transparent 1px)",
               backgroundSize: "52px 52px",
             }}
           />
         </div>
       )}
 
-      {/* Warm Espresso-to-Transparent Cinematic Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#2B1D12]/90 via-[#2B1D12]/65 to-[#2B1D12]/35" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#2B1D12]/90 via-transparent to-[#2B1D12]/50" />
+      {/* Prussian Blue Cinematic Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#011638]/92 via-[#011638]/65 to-[#011638]/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#011638]/92 via-transparent to-[#011638]/55" />
 
       {/* Content Layer */}
       <div className="relative z-10 flex min-h-inherit h-full w-full flex-col justify-between">

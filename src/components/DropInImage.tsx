@@ -25,10 +25,10 @@ export function DropInImage({
   if (failed) {
     return (
       <div
-        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#2B1D12] via-[#3E2A1B] to-[#6B211E] p-4 text-center text-[#FAF6EE] ${className}`}
+        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#011638] via-[#03265E] to-[#00A5CF]/70 p-4 text-center text-white ${className}`}
       >
-        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4A83C]/40 bg-white/10">
-          <ImageIcon className="h-5 w-5 text-[#D4A83C]" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FFD5C2]/40 bg-white/10">
+          <ImageIcon className="h-5 w-5 text-[#FFD5C2]" />
         </div>
         {fallbackTitle && (
           <p className="mt-2.5 text-xs font-bold tracking-wide text-white">

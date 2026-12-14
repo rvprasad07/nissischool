@@ -126,14 +126,14 @@ export function DesktopCursor() {
         ref={ringRef}
         className={`fixed top-0 left-0 flex items-center justify-center rounded-full border transition-colors duration-200 will-change-transform ${
           isKids
-            ? "h-10 w-10 border-2 border-[#38BDF8] bg-[#FACC15]/15"
+            ? "h-10 w-10 border-2 border-[#00A5CF] bg-[#FFD5C2]/25"
             : isPointer
-            ? "h-10 w-10 border-[#D4A83C] bg-[#B92B27]/10"
-            : "h-8 w-8 border-[#D4A83C]/65 bg-transparent"
+            ? "h-10 w-10 border-[#00A5CF] bg-[#ED6A5A]/15"
+            : "h-8 w-8 border-[#00A5CF]/70 bg-transparent"
         }`}
       >
         {hoverLabel && (
-          <span className="text-[9px] font-bold uppercase tracking-wider text-[#2B1D12]">
+          <span className="text-[9px] font-bold uppercase tracking-wider text-[#011638]">
             {hoverLabel}
           </span>
         )}
@@ -143,7 +143,7 @@ export function DesktopCursor() {
       <div
         ref={dotRef}
         className={`fixed top-0 left-0 h-2 w-2 rounded-full will-change-transform ${
-          isKids ? "bg-[#FB7185]" : "bg-[#B92B27]"
+          isKids ? "bg-[#ED6A5A]" : "bg-[#ED6A5A]"
         }`}
       />
 

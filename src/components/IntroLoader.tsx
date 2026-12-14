@@ -63,11 +63,11 @@ export function IntroLoader() {
     if (stage === 'done') return undefined;
     const hardTimer = window.setTimeout(() => {
       finishCleanup();
-    }, 9500);
+    }, 5500);
     return () => window.clearTimeout(hardTimer);
   }, [stage, finishCleanup]);
 
-  // STAGE 1 ("bus"): Drive 0% -> 100%, enter gate, then wait 250ms -> "tagline"
+  // STAGE 1 ("bus"): Drive 0% -> 100%, enter gate, then quickly advance -> "tagline"
   useEffect(() => {
     if (stage !== 'bus') return undefined;
 
@@ -75,7 +75,7 @@ export function IntroLoader() {
     if (reduceMotion) {
       setProgress(100);
       setGateOpen(true);
-      const t = window.setTimeout(() => setStage('tagline'), 250);
+      const t = window.setTimeout(() => setStage('tagline'), 100);
       return () => window.clearTimeout(t);
     }
 
@@ -86,7 +86,7 @@ export function IntroLoader() {
     const stageEl = busStageRef.current;
 
     if (!corridor || !busEl || !fillEl || !trackEl || !stageEl) {
-      const t = window.setTimeout(() => setStage('tagline'), 250);
+      const t = window.setTimeout(() => setStage('tagline'), 100);
       return () => window.clearTimeout(t);
     }
 
@@ -108,20 +108,20 @@ export function IntroLoader() {
       onComplete: () => {
         advanceTimer = window.setTimeout(() => {
           setStage('tagline');
-        }, 250);
+        }, 80);
       },
     });
 
     tl.to(proxy, {
       p: 1,
-      duration: 1.9,
+      duration: 1.45,
       ease: 'power2.inOut',
       onUpdate: () => {
         const val = proxy.p;
         setProgress(Math.round(val * 100));
         gsap.set(busEl, { x: val * stopBeforeGateX });
         gsap.set(fillEl, { scaleX: val });
-        if (!opened && val >= 0.68) {
+        if (!opened && val >= 0.65) {
           opened = true;
           setGateOpen(true);
         }
@@ -139,7 +139,7 @@ export function IntroLoader() {
         scaleX: 0,
         transformOrigin: 'right center',
         opacity: 0,
-        duration: 0.36,
+        duration: 0.28,
         ease: 'power3.in',
       },
       'enter'
@@ -149,17 +149,17 @@ export function IntroLoader() {
       trackEl,
       {
         opacity: 0,
-        duration: 0.32,
+        duration: 0.24,
         ease: 'power2.out',
       },
-      'enter+=0.06'
+      'enter+=0.04'
     );
 
     tl.to(
       busEl,
       {
         x: insideGateX,
-        duration: 0.65,
+        duration: 0.48,
         ease: 'power2.in',
       },
       'enter'
@@ -168,7 +168,7 @@ export function IntroLoader() {
     tl.to(stageEl, {
       opacity: 0,
       scale: 1.03,
-      duration: 0.28,
+      duration: 0.22,
       ease: 'power2.inOut',
     });
 
@@ -178,25 +178,23 @@ export function IntroLoader() {
     };
   }, [stage]);
 
-  // STAGE 2 ("tagline"): Hold completed text ~1.6s then advance to "exiting"
+  // STAGE 2 ("tagline"): Fast textual reveal, then immediately enter website (NO hold!)
   useEffect(() => {
     if (stage !== 'tagline') return undefined;
 
-    // Fallback timer in case MaskedHeading reveal callback is skipped
     const fallbackTimer = window.setTimeout(() => {
       setStage('exiting');
-    }, 2900);
+    }, 1350);
 
     return () => window.clearTimeout(fallbackTimer);
   }, [stage]);
 
   const handleTaglineRevealed = useCallback(() => {
-    window.setTimeout(() => {
-      setStage((prev) => (prev === 'tagline' ? 'exiting' : prev));
-    }, 1600);
+    // Directly enter website as soon as textual animation completes (no hold)
+    setStage((prev) => (prev === 'tagline' ? 'exiting' : prev));
   }, []);
 
-  // STAGE 3 ("exiting"): Smooth 0.5s curtain-out then -> "done"
+  // STAGE 3 ("exiting"): Fast 0.35s curtain-out -> "done"
   useEffect(() => {
     if (stage !== 'exiting') return undefined;
 
@@ -216,9 +214,9 @@ export function IntroLoader() {
       tl.to(
         textEl,
         {
-          scale: 1.15,
+          scale: 1.18,
           opacity: 0,
-          duration: 0.42,
+          duration: 0.32,
           ease: 'power2.in',
         },
         0
@@ -229,8 +227,8 @@ export function IntroLoader() {
       overlayEl,
       {
         opacity: 0,
-        duration: 0.5,
-        ease: 'power3.inOut',
+        duration: 0.35,
+        ease: 'power2.inOut',
       },
       0
     );
@@ -248,7 +246,7 @@ export function IntroLoader() {
       role="status"
       aria-live="polite"
       aria-label="Nissi School entrance animation"
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-[#1A120A] text-[#FAF6EE] ${
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-[#011638] text-[#FFFFFF] ${
         stage === 'exiting' ? 'pointer-events-none' : ''
       }`}
     >
@@ -257,7 +255,7 @@ export function IntroLoader() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 72% 56% at 50% 52%, rgba(212, 168, 60, 0.14) 0%, rgba(185, 43, 39, 0.08) 44%, rgba(26, 18, 10, 1) 100%)',
+            'radial-gradient(ellipse 75% 58% at 50% 52%, rgba(0, 165, 207, 0.22) 0%, rgba(237, 106, 90, 0.14) 45%, rgba(1, 22, 56, 1) 100%)',
         }}
       />
 
@@ -265,7 +263,7 @@ export function IntroLoader() {
         <button
           type="button"
           onClick={triggerExit}
-          className="fixed top-5 right-5 z-40 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium text-[#D6C7AE] transition-colors hover:bg-[#D4A83C]/15 hover:text-[#FAF6EE] whitespace-nowrap cursor-pointer"
+          className="fixed top-5 right-5 z-40 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold text-[#FFD5C2] transition-colors hover:bg-[#00A5CF]/20 hover:text-white whitespace-nowrap cursor-pointer"
         >
           <span>Skip intro</span>
           <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
@@ -279,7 +277,7 @@ export function IntroLoader() {
           className="relative z-10 w-full max-w-4xl px-4 sm:px-10 will-change-transform"
         >
           <div className="mb-8 flex items-end justify-end px-1 sm:mb-10">
-            <p className="text-xs font-semibold tabular-nums text-[#D4A83C] sm:text-sm">
+            <p className="text-xs font-bold tabular-nums text-[#00A5CF] sm:text-sm">
               {progress}%
             </p>
           </div>
@@ -289,13 +287,13 @@ export function IntroLoader() {
               ref={trackLineRef}
               className="absolute bottom-[30px] left-0 right-[68px] z-10 sm:bottom-[42px] sm:right-[108px]"
             >
-              <div className="relative h-[4px] w-full overflow-hidden rounded-full bg-[#362718]">
+              <div className="relative h-[4px] w-full overflow-hidden rounded-full bg-white/15">
                 <div
                   ref={progressFillRef}
-                  className="h-full w-full rounded-full bg-gradient-to-r from-[#B92B27] via-[#D49424] to-[#F2D87C] shadow-[0_0_16px_rgba(212,168,60,0.55)] will-change-transform"
+                  className="h-full w-full rounded-full bg-gradient-to-r from-[#ED6A5A] via-[#FFD5C2] to-[#00A5CF] shadow-[0_0_16px_rgba(0,165,207,0.65)] will-change-transform"
                 />
               </div>
-              <div className="mt-2 h-px w-full border-b border-dashed border-[#574129]/70" />
+              <div className="mt-2 h-px w-full border-b border-dashed border-[#00A5CF]/40" />
             </div>
 
             <div className="absolute right-0 bottom-[22px] z-10 h-[130px] w-[142px] sm:bottom-[30px] sm:h-[190px] sm:w-[210px]">
@@ -327,7 +325,7 @@ export function IntroLoader() {
         </div>
       )}
 
-      {/* STAGE 2 & 3: MaskedHeading ("Preparing Your Child for Tomorrow") */}
+      {/* STAGE 2 & 3: Fast MaskedHeading ("Preparing Your Child for Tomorrow") */}
       {(stage === 'tagline' || stage === 'exiting') && (
         <div
           ref={textZoomRef}
@@ -340,18 +338,18 @@ export function IntroLoader() {
             mediaType="image"
             src="/images/nissi-masked-bg.jpg"
             fillScale={1.3}
-            parallax={24}
-            drift={16}
+            parallax={20}
+            drift={12}
             brightness={1.15}
             saturation={1.2}
             reveal="scale"
             trigger="mount"
-            duration={0.95}
-            stagger={0.055}
+            duration={0.55}
+            stagger={0.02}
             spotlight
             spotlightRadius={260}
             outline
-            outlineColor="rgba(212, 168, 60, 0.55)"
+            outlineColor="rgba(0, 165, 207, 0.7)"
             outlineWidth={1.2}
             align="center"
             weight={800}

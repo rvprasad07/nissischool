@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --surface-ivory: #FAF6EE;
+  --surface-ivory: #FFFFFF;
   --surface-card: #FFFFFF;
-  --ink-espresso: #2B1D12;
-  --ink-muted: #6B5847;
-  --accent-crimson: #B92B27;
-  --accent-crimson-hover: #96201D;
-  --accent-gold: #D4A83C;
+  --ink-espresso: #011638;
+  --ink-muted: #4A5B75;
+  --accent-crimson: #ED6A5A;
+  --accent-crimson-hover: #DC5646;
+  --accent-gold: #00A5CF;
+  --accent-peach: #FFD5C2;
   --kids-sky: #F0F9FF;
 }
 
@@ -43,18 +44,18 @@ body {
 
 /* Glassmorphism utilities */
 .glass-light {
-  background-color: rgba(255, 255, 255, 0.65);
+  background-color: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 168, 60, 0.3);
-  box-shadow: 0 10px 30px -10px rgba(43, 29, 18, 0.12);
+  border: 1px solid rgba(0, 165, 207, 0.22);
+  box-shadow: 0 10px 30px -10px rgba(1, 22, 56, 0.1);
 }
 
 .glass-dark {
-  background-color: rgba(43, 29, 18, 0.45);
+  background-color: rgba(1, 22, 56, 0.55);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 /* Respect reduced motion */

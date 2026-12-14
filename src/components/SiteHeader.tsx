@@ -31,13 +31,13 @@ export function SiteHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D4A83C]/30 bg-white/70 backdrop-blur-md shadow-sm">
+    <header className="sticky top-0 z-50 border-b border-[#00A5CF]/25 bg-white/80 backdrop-blur-md shadow-sm">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 md:py-3 lg:px-8">
-        {/* Brand (Always visible on both Mobile & Desktop) */}
+        {/* Brand */}
         <Link href="/" data-cursor="pointer" className="flex items-center gap-2.5 sm:gap-3">
-          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-[#D4A83C]/40 bg-[#FAF6EE] md:h-10 md:w-10">
+          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-[#00A5CF]/35 bg-white md:h-10 md:w-10">
             {logoFailed ? (
-              <Shield className="h-5 w-5 text-[#B92B27]" />
+              <Shield className="h-5 w-5 text-[#00A5CF]" />
             ) : (
               <img
                 src="/images/nissi-logo.png"
@@ -48,10 +48,10 @@ export function SiteHeader() {
             )}
           </div>
           <div>
-            <span className="block text-sm font-extrabold tracking-tight text-[#2B1D12] sm:text-base md:text-lg">
+            <span className="block text-sm font-extrabold tracking-tight text-[#011638] sm:text-base md:text-lg">
               Nissi School
             </span>
-            <span className="hidden text-[11px] font-semibold text-[#6B5847] md:block">
+            <span className="hidden text-[11px] font-semibold text-[#4A5B75] md:block">
               Pakala • Tirupati Dt.
             </span>
           </div>
@@ -68,20 +68,20 @@ export function SiteHeader() {
                 data-cursor="pointer"
                 className={`text-xs font-semibold transition-colors lg:text-sm ${
                   item.highlight
-                    ? "inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/50 bg-[#F0F9FF] px-3 py-1.5 text-[#0369A1] hover:bg-[#E0F2FE]"
+                    ? "inline-flex items-center gap-1.5 rounded-full border border-[#00A5CF]/40 bg-[#00A5CF]/10 px-3 py-1.5 text-[#011638] hover:bg-[#00A5CF]/20"
                     : active
-                    ? "text-[#B92B27]"
-                    : "text-[#6B5847] hover:text-[#B92B27]"
+                    ? "text-[#ED6A5A]"
+                    : "text-[#4A5B75] hover:text-[#00A5CF]"
                 }`}
               >
-                {item.highlight && <Sparkles className="h-3.5 w-3.5 text-[#FACC15]" />}
+                {item.highlight && <Sparkles className="h-3.5 w-3.5 text-[#00A5CF]" />}
                 {item.label}
               </Link>
             );
           })}
 
           {isInstalled ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A83C]/30 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#6B5847]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00A5CF]/30 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#4A5B75]">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
               App Installed
             </span>
@@ -90,18 +90,18 @@ export function SiteHeader() {
               type="button"
               onClick={handleInstall}
               data-cursor="pointer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#B92B27] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-[#96201D] active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#ED6A5A] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-[#DC5646] active:scale-[0.98]"
             >
-              <Download className="h-3.5 w-3.5 text-[#FAF6EE]" />
+              <Download className="h-3.5 w-3.5 text-white" />
               Install App
             </button>
           )}
         </nav>
 
-        {/* Mobile Slim Action (< 768px): Only Install App button (zero hamburger clutter) */}
+        {/* Mobile Slim Action (< 768px) */}
         <div className="flex items-center md:hidden">
           {isInstalled ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#D4A83C]/30 bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-[#6B5847]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#00A5CF]/30 bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-[#4A5B75]">
               <CheckCircle2 className="h-3 w-3 text-emerald-600" />
               Installed
             </span>
@@ -109,7 +109,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={handleInstall}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#B92B27] px-3 py-1.5 text-xs font-bold text-white shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#ED6A5A] px-3 py-1.5 text-xs font-bold text-white shadow-xs"
             >
               <Download className="h-3.5 w-3.5" />
               Install App
@@ -120,7 +120,7 @@ export function SiteHeader() {
 
       {/* Android Install Tip Banner */}
       {installFeedback && (
-        <div className="border-t border-[#D4A83C]/30 bg-[#2B1D12] px-4 py-2 text-center text-xs font-medium text-[#FAF6EE]">
+        <div className="border-t border-[#00A5CF]/30 bg-[#011638] px-4 py-2 text-center text-xs font-medium text-white">
           {installFeedback}
         </div>
       )}
