@@ -45,6 +45,22 @@ export interface CustomSectionItem {
   order: number;
 }
 
+export interface GalleryOverrideItem {
+  id: string;
+  src: string;
+  title: string;
+  category: string;
+  caption: string;
+  aspect?: "portrait" | "landscape" | "square";
+}
+
+export interface NccOverrideItem {
+  num: string;
+  img: string;
+  title: string;
+  text: string;
+}
+
 export interface SiteContentData {
   id: string;
   hero_badge?: string;
@@ -54,11 +70,17 @@ export interface SiteContentData {
   hero_motto?: string;
   about_heading?: string;
   about_subheading?: string;
+  correspondent_name?: string;
+  correspondent_image?: string;
   correspondent_bio?: string[];
+  headmistress_name?: string;
+  headmistress_image?: string;
   headmistress_bio?: string[];
   about_goals?: { title: string; text: string }[];
   brochures?: BrochureItem[];
   custom_sections?: CustomSectionItem[];
+  gallery_items?: GalleryOverrideItem[];
+  ncc_items?: NccOverrideItem[];
   updated_at?: string;
 }
 
@@ -172,35 +194,92 @@ export interface CalendarEventRow {
 }
 
 export function getErrorMessage(err: unknown, fallback: string): string {
-  if (err instanceof Error) return err.message;
-  if (
-    typeof err === "object" &&
-    err !== null &&
-    "message" in err &&
-    typeof (err as { message: unknown }).message === "string"
-  ) {
-    return (err as { message: string }).message;
+  if (err instanceof Error && err.message) return err.message;
+  if (typeof err === "object" && err !== null) {
+    const obj = err as Record<string, unknown>;
+    if (typeof obj.message === "string" && obj.message.trim()) {
+      return obj.message;
+    }
+    if (typeof obj.error === "string" && obj.error.trim()) {
+      return obj.error;
+    }
+    try {
+      const json = JSON.stringify(err);
+      if (json && json !== "{}") return json;
+    } catch {
+      // ignore
+    }
   }
   return fallback;
+}
+
+async function optimizeImageForUpload(file: File): Promise<File> {
+  if (
+    typeof window === "undefined" ||
+    !file.type.startsWith("image/") ||
+    file.type === "image/svg+xml" ||
+    file.size <= 1.5 * 1024 * 1024
+  ) {
+    return file;
+  }
+
+  try {
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(new Error("Could not read image"));
+      reader.readAsDataURL(file);
+    });
+
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("Could not decode image"));
+      el.src = dataUrl;
+    });
+
+    const maxDim = 1600;
+    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+    const width = Math.round(img.width * scale);
+    const height = Math.round(img.height * scale);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(img, 0, 0, width, height);
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", 0.85)
+    );
+    if (!blob) return file;
+
+    const baseName = file.name.replace(/\.[^/.]+$/, "");
+    return new File([blob], `${baseName}.jpg`, { type: "image/jpeg" });
+  } catch {
+    return file;
+  }
 }
 
 export async function uploadToMediaBucket(
   file: File,
   folder: string
 ): Promise<string> {
+  const preparedFile = await optimizeImageForUpload(file);
   const cleanFolder = folder.replace(/^\/+|\/+$/g, "");
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const safeName = preparedFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
   const filePath = `${cleanFolder}/${Date.now()}-${safeName}`;
 
   const { error } = await supabase.storage
     .from("nissi-media")
-    .upload(filePath, file, {
+    .upload(filePath, preparedFile, {
       cacheControl: "3600",
       upsert: true,
     });
 
   if (error) {
-    throw new Error(`Upload failed: ${error.message}`);
+    throw new Error(`Storage upload failed: ${error.message}`);
   }
 
   const { data } = supabase.storage.from("nissi-media").getPublicUrl(filePath);

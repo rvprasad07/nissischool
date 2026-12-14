@@ -86,6 +86,17 @@ export default function HomePage() {
   }, []);
 
   const mergedGallery = useMemo<MasonryItem[]>(() => {
+    const baseGallery: MasonryItem[] = liveContent?.gallery_items
+      ? liveContent.gallery_items.map((g) => ({
+          id: g.id,
+          src: g.src,
+          title: g.title,
+          category: g.category,
+          caption: g.caption,
+          aspect: g.aspect || "landscape",
+        }))
+      : siteConfig.gallery.photos;
+
     const uploaded: MasonryItem[] = liveMedia
       .filter((m) => m.section === "gallery")
       .map((m) => ({
@@ -96,20 +107,21 @@ export default function HomePage() {
         caption: m.caption || "",
         aspect: "landscape",
       }));
-    return [...uploaded, ...siteConfig.gallery.photos];
-  }, [liveMedia]);
+    return [...uploaded, ...baseGallery];
+  }, [liveMedia, liveContent]);
 
   const mergedNcc = useMemo(() => {
+    const baseNcc = liveContent?.ncc_items ?? siteConfig.ncc.benefits;
     const uploaded = liveMedia
       .filter((m) => m.section === "ncc")
       .map((m, idx) => ({
-        num: String(siteConfig.ncc.benefits.length + idx + 1).padStart(2, "0"),
+        num: String(baseNcc.length + idx + 1).padStart(2, "0"),
         img: m.image_url,
         title: m.title,
         text: m.caption || "NCC Character & Leadership Training",
       }));
-    return [...siteConfig.ncc.benefits, ...uploaded];
-  }, [liveMedia]);
+    return [...baseNcc, ...uploaded];
+  }, [liveMedia, liveContent]);
 
   const activeBrochures = useMemo(
     () => (liveContent?.brochures || []).filter((b) => b.active),
@@ -197,19 +209,35 @@ export default function HomePage() {
               </div>
 
               <h1 className="gsap-hero-stagger text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
-                {liveContent?.hero_title_prefix || siteConfig.hero.titlePrefix}
+                {liveContent?.hero_title_prefix !== undefined
+                  ? liveContent.hero_title_prefix
+                  : siteConfig.hero.titlePrefix}
                 <span className="text-[#00A5CF]">
-                  {liveContent?.hero_title_highlight || siteConfig.hero.titleHighlight}
+                  {liveContent?.hero_title_highlight !== undefined
+                    ? liveContent.hero_title_highlight
+                    : siteConfig.hero.titleHighlight}
                 </span>
               </h1>
 
-              <p className="gsap-hero-stagger mt-3 text-base font-bold tracking-wide text-[#FFFFFF] sm:text-lg">
-                {liveContent?.hero_motto || siteConfig.hero.motto}
-              </p>
+              {(liveContent?.hero_motto !== undefined
+                ? liveContent.hero_motto
+                : siteConfig.hero.motto) && (
+                <p className="gsap-hero-stagger mt-3 text-base font-bold tracking-wide text-[#FFFFFF] sm:text-lg">
+                  {liveContent?.hero_motto !== undefined
+                    ? liveContent.hero_motto
+                    : siteConfig.hero.motto}
+                </p>
+              )}
 
-              <p className="gsap-hero-stagger mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-                {liveContent?.hero_subtitle || siteConfig.hero.description}
-              </p>
+              {(liveContent?.hero_subtitle !== undefined
+                ? liveContent.hero_subtitle
+                : siteConfig.hero.description) && (
+                <p className="gsap-hero-stagger mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+                  {liveContent?.hero_subtitle !== undefined
+                    ? liveContent.hero_subtitle
+                    : siteConfig.hero.description}
+                </p>
+              )}
 
               {/* Main Hero CTAs with Magnet + StarBorder */}
               <div className="gsap-hero-stagger mt-7 flex flex-wrap items-center gap-4">
@@ -530,28 +558,52 @@ export default function HomePage() {
         {/* Sub-block 2: Correspondent — M. Ganapathi */}
         <AnimatedContent distance={50} duration={0.7} stagger={0.08} once={true} blur={0}>
           <div className="glass-light mt-8 grid grid-cols-1 items-center gap-8 rounded-3xl p-6 sm:p-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#00A5CF]/40">
-                <DropInImage
-                  src={siteConfig.about.correspondent.image}
-                  alt={`Correspondent ${siteConfig.about.correspondent.name}`}
-                  fallbackTitle={siteConfig.about.correspondent.name}
-                  fallbackSubtitle={siteConfig.about.correspondent.fallbackSubtitle}
-                  imgClassName="h-full w-full object-cover object-top"
-                />
+            {(liveContent?.correspondent_image !== undefined
+              ? liveContent.correspondent_image
+              : siteConfig.about.correspondent.image) && (
+              <div className="lg:col-span-4">
+                <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#00A5CF]/40">
+                  <DropInImage
+                    src={
+                      liveContent?.correspondent_image !== undefined
+                        ? liveContent.correspondent_image
+                        : siteConfig.about.correspondent.image
+                    }
+                    alt={`Correspondent ${
+                      liveContent?.correspondent_name ||
+                      siteConfig.about.correspondent.name
+                    }`}
+                    fallbackTitle={
+                      liveContent?.correspondent_name ||
+                      siteConfig.about.correspondent.name
+                    }
+                    fallbackSubtitle={siteConfig.about.correspondent.fallbackSubtitle}
+                    imgClassName="h-full w-full object-cover object-top"
+                  />
+                </div>
               </div>
-            </div>
+            )}
 
-            <div className="lg:col-span-8">
+            <div
+              className={
+                (liveContent?.correspondent_image !== undefined
+                  ? liveContent.correspondent_image
+                  : siteConfig.about.correspondent.image)
+                  ? "lg:col-span-8"
+                  : "lg:col-span-12"
+              }
+            >
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ED6A5A]/10 px-3.5 py-1 text-xs font-bold text-[#ED6A5A]">
                 <Compass className="h-3.5 w-3.5" />
                 {siteConfig.about.correspondent.badge}
               </span>
               <h3 className="mt-3 text-2xl font-extrabold text-[#011638] sm:text-3xl">
-                {siteConfig.about.correspondent.name}
+                {liveContent?.correspondent_name !== undefined
+                  ? liveContent.correspondent_name
+                  : siteConfig.about.correspondent.name}
               </h3>
               <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#4A5B75] sm:text-base">
-                {(liveContent?.correspondent_bio?.length
+                {(liveContent?.correspondent_bio !== undefined
                   ? liveContent.correspondent_bio
                   : siteConfig.about.correspondent.paragraphs
                 ).map((p, idx) => (
@@ -565,16 +617,26 @@ export default function HomePage() {
         {/* Sub-block 3: Headmistress — Shyba Mathew */}
         <AnimatedContent distance={50} duration={0.7} stagger={0.08} once={true} blur={0}>
           <div className="glass-light mt-6 grid grid-cols-1 items-center gap-8 rounded-3xl p-6 sm:p-8 lg:grid-cols-12">
-            <div className="order-2 lg:order-1 lg:col-span-8">
+            <div
+              className={
+                (liveContent?.headmistress_image !== undefined
+                  ? liveContent.headmistress_image
+                  : siteConfig.about.headmistress.image)
+                  ? "order-2 lg:order-1 lg:col-span-8"
+                  : "order-2 lg:order-1 lg:col-span-12"
+              }
+            >
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00A5CF]/20 px-3.5 py-1 text-xs font-bold text-[#011638]">
                 <HeartHandshake className="h-3.5 w-3.5 text-[#ED6A5A]" />
                 {siteConfig.about.headmistress.badge}
               </span>
               <h3 className="mt-3 text-2xl font-extrabold text-[#011638] sm:text-3xl">
-                {siteConfig.about.headmistress.name}
+                {liveContent?.headmistress_name !== undefined
+                  ? liveContent.headmistress_name
+                  : siteConfig.about.headmistress.name}
               </h3>
               <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#4A5B75] sm:text-base">
-                {(liveContent?.headmistress_bio?.length
+                {(liveContent?.headmistress_bio !== undefined
                   ? liveContent.headmistress_bio
                   : siteConfig.about.headmistress.paragraphs
                 ).map((p, idx) => (
@@ -583,17 +645,31 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="order-1 lg:order-2 lg:col-span-4">
-              <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#00A5CF]/40">
-                <DropInImage
-                  src={siteConfig.about.headmistress.image}
-                  alt={`Headmistress ${siteConfig.about.headmistress.name}`}
-                  fallbackTitle={siteConfig.about.headmistress.name}
-                  fallbackSubtitle={siteConfig.about.headmistress.fallbackSubtitle}
-                  imgClassName="h-full w-full object-cover object-top"
-                />
+            {(liveContent?.headmistress_image !== undefined
+              ? liveContent.headmistress_image
+              : siteConfig.about.headmistress.image) && (
+              <div className="order-1 lg:order-2 lg:col-span-4">
+                <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#00A5CF]/40">
+                  <DropInImage
+                    src={
+                      liveContent?.headmistress_image !== undefined
+                        ? liveContent.headmistress_image
+                        : siteConfig.about.headmistress.image
+                    }
+                    alt={`Headmistress ${
+                      liveContent?.headmistress_name ||
+                      siteConfig.about.headmistress.name
+                    }`}
+                    fallbackTitle={
+                      liveContent?.headmistress_name ||
+                      siteConfig.about.headmistress.name
+                    }
+                    fallbackSubtitle={siteConfig.about.headmistress.fallbackSubtitle}
+                    imgClassName="h-full w-full object-cover object-top"
+                  />
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </AnimatedContent>
       </section>

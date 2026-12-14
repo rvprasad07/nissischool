@@ -39,12 +39,27 @@ export function WebsiteContentTab() {
 
   const [aboutHeading, setAboutHeading] = useState(siteConfig.about.heading);
   const [aboutSubheading, setAboutSubheading] = useState(siteConfig.about.subheading);
+  const [correspondentName, setCorrespondentName] = useState(
+    siteConfig.about.correspondent.name
+  );
+  const [correspondentImage, setCorrespondentImage] = useState(
+    siteConfig.about.correspondent.image
+  );
   const [correspondentBio, setCorrespondentBio] = useState(
     siteConfig.about.correspondent.paragraphs.join("\n\n")
+  );
+  const [headmistressName, setHeadmistressName] = useState(
+    siteConfig.about.headmistress.name
+  );
+  const [headmistressImage, setHeadmistressImage] = useState(
+    siteConfig.about.headmistress.image
   );
   const [headmistressBio, setHeadmistressBio] = useState(
     siteConfig.about.headmistress.paragraphs.join("\n\n")
   );
+  const [leadershipUploading, setLeadershipUploading] = useState<
+    "correspondent" | "headmistress" | null
+  >(null);
 
   // Brochures / Invitations
   const [brochures, setBrochures] = useState<BrochureItem[]>([]);
@@ -74,17 +89,28 @@ export function WebsiteContentTab() {
 
         if (!error && data) {
           const row = data as SiteContentData;
-          if (row.hero_badge) setHeroBadge(row.hero_badge);
-          if (row.hero_title_prefix) setHeroTitlePrefix(row.hero_title_prefix);
-          if (row.hero_title_highlight) setHeroTitleHighlight(row.hero_title_highlight);
-          if (row.hero_motto) setHeroMotto(row.hero_motto);
-          if (row.hero_subtitle) setHeroSubtitle(row.hero_subtitle);
-          if (row.about_heading) setAboutHeading(row.about_heading);
-          if (row.about_subheading) setAboutSubheading(row.about_subheading);
-          if (Array.isArray(row.correspondent_bio) && row.correspondent_bio.length) {
+          if (row.hero_badge !== undefined) setHeroBadge(row.hero_badge);
+          if (row.hero_title_prefix !== undefined)
+            setHeroTitlePrefix(row.hero_title_prefix);
+          if (row.hero_title_highlight !== undefined)
+            setHeroTitleHighlight(row.hero_title_highlight);
+          if (row.hero_motto !== undefined) setHeroMotto(row.hero_motto);
+          if (row.hero_subtitle !== undefined) setHeroSubtitle(row.hero_subtitle);
+          if (row.about_heading !== undefined) setAboutHeading(row.about_heading);
+          if (row.about_subheading !== undefined)
+            setAboutSubheading(row.about_subheading);
+          if (row.correspondent_name !== undefined)
+            setCorrespondentName(row.correspondent_name);
+          if (row.correspondent_image !== undefined)
+            setCorrespondentImage(row.correspondent_image);
+          if (Array.isArray(row.correspondent_bio)) {
             setCorrespondentBio(row.correspondent_bio.join("\n\n"));
           }
-          if (Array.isArray(row.headmistress_bio) && row.headmistress_bio.length) {
+          if (row.headmistress_name !== undefined)
+            setHeadmistressName(row.headmistress_name);
+          if (row.headmistress_image !== undefined)
+            setHeadmistressImage(row.headmistress_image);
+          if (Array.isArray(row.headmistress_bio)) {
             setHeadmistressBio(row.headmistress_bio.join("\n\n"));
           }
           if (Array.isArray(row.brochures)) setBrochures(row.brochures);
@@ -175,6 +201,26 @@ export function WebsiteContentTab() {
     setCustomSections(next.map((s, i) => ({ ...s, order: i })));
   };
 
+  const handleLeadershipPhoto = async (
+    target: "correspondent" | "headmistress",
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setErrorMsg(null);
+    setLeadershipUploading(target);
+    try {
+      const url = await uploadToMediaBucket(file, "leadership");
+      if (target === "correspondent") setCorrespondentImage(url);
+      else setHeadmistressImage(url);
+    } catch (err) {
+      setErrorMsg(getErrorMessage(err, "Failed to upload portrait."));
+    } finally {
+      setLeadershipUploading(null);
+      e.target.value = "";
+    }
+  };
+
   const handleSavePublish = async () => {
     setErrorMsg(null);
     setStatusMsg(null);
@@ -189,10 +235,14 @@ export function WebsiteContentTab() {
         hero_subtitle: heroSubtitle.trim(),
         about_heading: aboutHeading.trim(),
         about_subheading: aboutSubheading.trim(),
+        correspondent_name: correspondentName.trim(),
+        correspondent_image: correspondentImage.trim(),
         correspondent_bio: correspondentBio
           .split(/\n\s*\n/)
           .map((p) => p.trim())
           .filter(Boolean),
+        headmistress_name: headmistressName.trim(),
+        headmistress_image: headmistressImage.trim(),
         headmistress_bio: headmistressBio
           .split(/\n\s*\n/)
           .map((p) => p.trim())
@@ -341,7 +391,73 @@ export function WebsiteContentTab() {
           </div>
           <div>
             <label className="block text-xs font-semibold text-[#011638]">
-              Correspondent Bio (separate paragraphs with blank line)
+              Correspondent Name
+            </label>
+            <input
+              type="text"
+              value={correspondentName}
+              onChange={(e) => setCorrespondentName(e.target.value)}
+              className="mt-1 w-full rounded-xl border border-[#00A5CF]/35 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
+            />
+            <div className="mt-2 flex items-center gap-3">
+              <label className="cursor-pointer rounded-full border border-[#00A5CF]/40 bg-white px-3 py-1 text-xs font-semibold text-[#011638]">
+                {leadershipUploading === "correspondent"
+                  ? "Uploading..."
+                  : "Replace Portrait"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleLeadershipPhoto("correspondent", e)}
+                  className="hidden"
+                />
+              </label>
+              {correspondentImage && (
+                <button
+                  type="button"
+                  onClick={() => setCorrespondentImage("")}
+                  className="text-xs font-semibold text-rose-600 hover:underline"
+                >
+                  Remove Photo
+                </button>
+              )}
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-[#011638]">
+              Headmistress Name
+            </label>
+            <input
+              type="text"
+              value={headmistressName}
+              onChange={(e) => setHeadmistressName(e.target.value)}
+              className="mt-1 w-full rounded-xl border border-[#00A5CF]/35 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
+            />
+            <div className="mt-2 flex items-center gap-3">
+              <label className="cursor-pointer rounded-full border border-[#00A5CF]/40 bg-white px-3 py-1 text-xs font-semibold text-[#011638]">
+                {leadershipUploading === "headmistress"
+                  ? "Uploading..."
+                  : "Replace Portrait"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleLeadershipPhoto("headmistress", e)}
+                  className="hidden"
+                />
+              </label>
+              {headmistressImage && (
+                <button
+                  type="button"
+                  onClick={() => setHeadmistressImage("")}
+                  className="text-xs font-semibold text-rose-600 hover:underline"
+                >
+                  Remove Photo
+                </button>
+              )}
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-[#011638]">
+              Correspondent Bio (clear text to hide, blank line = new paragraph)
             </label>
             <textarea
               rows={4}
