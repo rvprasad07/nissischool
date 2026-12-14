@@ -13,6 +13,8 @@ import {
   X,
   CheckCircle2,
   ArrowRight,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { RubberSegment } from "@/components/ui/RubberSegment";
@@ -26,10 +28,12 @@ export default function LoginPage() {
   // Principal form
   const [pUser, setPUser] = useState("shyba.mathew");
   const [pPass, setPPass] = useState("nissi@2026");
+  const [showPPass, setShowPPass] = useState(false);
 
   // Student form
   const [sRoll, setSRoll] = useState("NS-2026-101");
   const [sPass, setSPass] = useState("student123");
+  const [showSPass, setShowSPass] = useState(false);
 
   // Parent OTP form
   const [parentPhone, setParentPhone] = useState("9848011223");
@@ -211,13 +215,27 @@ export default function LoginPage() {
                 <label className="block text-xs font-semibold text-[#011638]">
                   Password
                 </label>
-                <input
-                  type="password"
-                  value={pPass}
-                  onChange={(e) => setPPass(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-3 text-sm outline-none focus:border-[#ED6A5A]"
-                  placeholder="Enter password"
-                />
+                <div className="relative mt-1.5">
+                  <input
+                    type={showPPass ? "text" : "password"}
+                    value={pPass}
+                    onChange={(e) => setPPass(e.target.value)}
+                    className="w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] py-3 pl-4 pr-11 text-sm outline-none focus:border-[#ED6A5A]"
+                    placeholder="Enter password"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPPass((v) => !v)}
+                    aria-label={showPPass ? "Hide password" : "Show password"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#4A5B75] hover:bg-[#00A5CF]/10 hover:text-[#011638]"
+                  >
+                    {showPPass ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="flex items-center justify-between text-xs">
@@ -271,13 +289,27 @@ export default function LoginPage() {
                 <label className="block text-xs font-semibold text-[#011638]">
                   Password
                 </label>
-                <input
-                  type="password"
-                  value={sPass}
-                  onChange={(e) => setSPass(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-3 text-sm outline-none focus:border-[#ED6A5A]"
-                  placeholder="Enter student password"
-                />
+                <div className="relative mt-1.5">
+                  <input
+                    type={showSPass ? "text" : "password"}
+                    value={sPass}
+                    onChange={(e) => setSPass(e.target.value)}
+                    className="w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] py-3 pl-4 pr-11 text-sm outline-none focus:border-[#ED6A5A]"
+                    placeholder="Enter student password"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowSPass((v) => !v)}
+                    aria-label={showSPass ? "Hide password" : "Show password"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#4A5B75] hover:bg-[#00A5CF]/10 hover:text-[#011638]"
+                  >
+                    {showSPass ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="flex items-center justify-between text-xs">

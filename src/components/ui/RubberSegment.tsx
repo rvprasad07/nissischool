@@ -34,7 +34,7 @@ export function RubberSegment({
   return (
     <div
       style={{ backgroundColor: trackColor }}
-      className={`inline-flex flex-wrap items-center gap-1 rounded-full p-1 ${className}`}
+      className={`inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-2xl p-1 sm:rounded-full ${className}`}
       role="tablist"
     >
       {options.map((opt) => {

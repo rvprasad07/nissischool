@@ -6,12 +6,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SkipForward } from 'lucide-react';
 import AnimatedSchoolBus from './loader/AnimatedSchoolBus';
 import { NissiSchoolGateBack, NissiSchoolGateFront } from './loader/NissiSchoolGate';
-import MaskedHeading from './loader/MaskedHeading';
 import './loader/IntroLoader.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 type LoaderStage = 'bus' | 'tagline' | 'exiting' | 'done';
+
+const TAGLINE_TEXT = 'Preparing Your Child for Tomorrow';
 
 let hasPlayedThisLoad = false;
 
@@ -22,6 +23,7 @@ export function IntroLoader() {
   const [progress, setProgress] = useState(0);
   const [gateOpen, setGateOpen] = useState(false);
   const [busEntering, setBusEntering] = useState(false);
+  const [typedCount, setTypedCount] = useState(0);
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const busStageRef = useRef<HTMLDivElement | null>(null);
@@ -30,6 +32,7 @@ export function IntroLoader() {
   const progressFillRef = useRef<HTMLDivElement | null>(null);
   const trackLineRef = useRef<HTMLDivElement | null>(null);
   const textZoomRef = useRef<HTMLDivElement | null>(null);
+  const underlineRef = useRef<HTMLDivElement | null>(null);
 
   const finishCleanup = useCallback(() => {
     hasPlayedThisLoad = true;
@@ -67,7 +70,7 @@ export function IntroLoader() {
     return () => window.clearTimeout(hardTimer);
   }, [stage, finishCleanup]);
 
-  // STAGE 1 ("bus"): Drive 0% -> 100%, enter gate, then quickly advance -> "tagline"
+  // STAGE 1 ("bus"): Drive 0% -> 100%, enter gate, then advance -> "tagline"
   useEffect(() => {
     if (stage !== 'bus') return undefined;
 
@@ -178,21 +181,51 @@ export function IntroLoader() {
     };
   }, [stage]);
 
-  // STAGE 2 ("tagline"): Fast textual reveal, then immediately enter website (NO hold!)
+  // STAGE 2 ("tagline"): Crisp typewriter + upward glide + underline sweep, then directly enter website
   useEffect(() => {
     if (stage !== 'tagline') return undefined;
 
+    setTypedCount(0);
+    const textEl = textZoomRef.current;
+    const lineEl = underlineRef.current;
+
+    if (textEl) {
+      gsap.fromTo(
+        textEl,
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }
+      );
+    }
+
+    if (lineEl) {
+      gsap.fromTo(
+        lineEl,
+        { scaleX: 0, transformOrigin: 'left center' },
+        { scaleX: 1, duration: 0.9, ease: 'power2.out' }
+      );
+    }
+
+    let current = 0;
+    const interval = window.setInterval(() => {
+      current += 1;
+      setTypedCount(current);
+      if (current >= TAGLINE_TEXT.length) {
+        window.clearInterval(interval);
+        window.setTimeout(() => {
+          setStage((prev) => (prev === 'tagline' ? 'exiting' : prev));
+        }, 180);
+      }
+    }, 26);
+
     const fallbackTimer = window.setTimeout(() => {
-      setStage('exiting');
-    }, 1350);
+      setStage((prev) => (prev === 'tagline' ? 'exiting' : prev));
+    }, 1500);
 
-    return () => window.clearTimeout(fallbackTimer);
+    return () => {
+      window.clearInterval(interval);
+      window.clearTimeout(fallbackTimer);
+    };
   }, [stage]);
-
-  const handleTaglineRevealed = useCallback(() => {
-    // Directly enter website as soon as textual animation completes (no hold)
-    setStage((prev) => (prev === 'tagline' ? 'exiting' : prev));
-  }, []);
 
   // STAGE 3 ("exiting"): Fast 0.35s curtain-out -> "done"
   useEffect(() => {
@@ -214,9 +247,10 @@ export function IntroLoader() {
       tl.to(
         textEl,
         {
-          scale: 1.18,
+          y: -16,
+          scale: 1.06,
           opacity: 0,
-          duration: 0.32,
+          duration: 0.3,
           ease: 'power2.in',
         },
         0
@@ -325,39 +359,27 @@ export function IntroLoader() {
         </div>
       )}
 
-      {/* STAGE 2 & 3: Fast MaskedHeading ("Preparing Your Child for Tomorrow") */}
+      {/* STAGE 2 & 3: Typewriter + Glide Tagline Transition */}
       {(stage === 'tagline' || stage === 'exiting') && (
         <div
           ref={textZoomRef}
-          className="relative z-20 flex w-full max-w-6xl flex-col items-center justify-center px-4 sm:px-12 will-change-transform"
-          style={{ transformOrigin: '50% 50%' }}
+          className="relative z-20 flex w-full max-w-4xl flex-col items-center justify-center px-5 text-center sm:px-10 will-change-transform"
         >
-          <MaskedHeading
-            text="Preparing Your Child for Tomorrow"
-            tag="h1"
-            mediaType="image"
-            src="/images/nissi-masked-bg.jpg"
-            fillScale={1.3}
-            parallax={20}
-            drift={12}
-            brightness={1.15}
-            saturation={1.2}
-            reveal="scale"
-            trigger="mount"
-            duration={0.55}
-            stagger={0.02}
-            spotlight
-            spotlightRadius={260}
-            outline
-            outlineColor="rgba(0, 165, 207, 0.7)"
-            outlineWidth={1.2}
-            align="center"
-            weight={800}
-            tracking={-0.03}
-            lineHeight={1.08}
-            textScale={0.082}
-            className="select-none"
-            onRevealComplete={handleTaglineRevealed}
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#00A5CF]/40 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD5C2] sm:text-xs">
+            Nissi School • Pakala
+          </span>
+
+          <h1 className="min-h-[3.5rem] text-2xl font-extrabold leading-tight tracking-tight text-white sm:min-h-[4.5rem] sm:text-5xl md:text-6xl">
+            <span>{TAGLINE_TEXT.slice(0, typedCount)}</span>
+            <span
+              aria-hidden="true"
+              className="ml-1 inline-block h-[0.9em] w-[3px] translate-y-1 animate-pulse rounded-full bg-[#00A5CF]"
+            />
+          </h1>
+
+          <div
+            ref={underlineRef}
+            className="mt-4 h-1 w-40 rounded-full bg-gradient-to-r from-[#ED6A5A] via-[#FFD5C2] to-[#00A5CF] sm:w-64 will-change-transform"
           />
         </div>
       )}
