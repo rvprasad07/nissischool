@@ -138,13 +138,21 @@ export function MediaManagerTab() {
     setUploading(true);
     try {
       const publicUrl = await uploadToMediaBucket(file, section);
-      const { error } = await supabase.from("site_media").insert({
+      const baseRow: Record<string, string> = {
         section,
         category: section === "gallery" ? category : "NCC",
         title: title.trim() || file.name.replace(/\.[^/.]+$/, ""),
-        caption: caption.trim() || null,
         image_url: publicUrl,
-      });
+      };
+      const captionVal = caption.trim();
+      const withCaption: Record<string, string> = captionVal
+        ? { ...baseRow, caption: captionVal }
+        : baseRow;
+      let { error } = await supabase.from("site_media").insert(withCaption);
+      if (error && error.message?.toLowerCase().includes("caption")) {
+        const retry = await supabase.from("site_media").insert(baseRow);
+        error = retry.error;
+      }
       if (error) throw error;
       setTitle("");
       setCaption("");
@@ -162,13 +170,20 @@ export function MediaManagerTab() {
   const handleSaveEdit = async (id: string) => {
     setErrorMsg(null);
     try {
-      const { error } = await supabase
+      let { error } = await supabase
         .from("site_media")
         .update({
           title: editTitle.trim(),
           caption: editCaption.trim() || null,
         })
         .eq("id", id);
+      if (error && error.message?.toLowerCase().includes("caption")) {
+        const retry = await supabase
+          .from("site_media")
+          .update({ title: editTitle.trim() })
+          .eq("id", id);
+        error = retry.error;
+      }
       if (error) throw error;
       setEditingId(null);
       await loadMedia();
