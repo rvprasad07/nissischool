@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --surface-ivory: #FAF6EE;
+  --surface-card: #FFFFFF;
+  --ink-espresso: #2B1D12;
+  --ink-muted: #6B5847;
+  --accent-crimson: #B92B27;
+  --accent-crimson-hover: #96201D;
+  --accent-gold: #D4A83C;
+  --kids-sky: #F0F9FF;
+}
+
+@theme inline {
+  --color-background: var(--surface-ivory);
+  --color-foreground: var(--ink-espresso);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-kids: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+}
+
+html,
+body {
+  scroll-behavior: auto !important;
+  overflow-x: hidden;
+  background-color: var(--surface-ivory);
+  color: var(--ink-espresso);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-kids {
+  font-family: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+}
+
+/* Glassmorphism utilities */
+.glass-light {
+  background-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 168, 60, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(43, 29, 18, 0.12);
+}
+
+.glass-dark {
+  background-color: rgba(43, 29, 18, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
