@@ -288,7 +288,7 @@ export default function LoginPage() {
                   value={pUser}
                   onChange={(e) => setPUser(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-3 text-sm outline-none focus:border-[#ED6A5A]"
-                  placeholder="e.g. nissi.kids@gmail.com or principal"
+                  placeholder="Enter your email or username"
                 />
               </div>
 
@@ -538,7 +538,7 @@ export default function LoginPage() {
                   required
                   value={forgotContact}
                   onChange={(e) => setForgotContact(e.target.value)}
-                  placeholder="nissi.kids@gmail.com or principal"
+                  placeholder="Enter registered email or username"
                   className="w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
                 />
                 <button
