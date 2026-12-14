@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     "Nissi School, Pakala, Tirupati District, Andhra Pradesh (KG to Class VII). Govt. of AP Recognised (Rc. No. 1417/C3/2023, UDISE: 28234201052).",
   manifest: "/manifest.json",
   icons: {
-    icon: "/images/nissi-logo.png",
-    shortcut: "/images/nissi-logo.png",
+    icon: "/favicon-circle.svg",
+    shortcut: "/favicon-circle.svg",
     apple: "/images/nissi-logo.png",
   },
 };

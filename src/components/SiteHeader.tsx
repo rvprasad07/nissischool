@@ -35,7 +35,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 md:py-3 lg:px-8">
         {/* Brand */}
         <Link href="/" data-cursor="pointer" className="flex items-center gap-2.5 sm:gap-3">
-          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-[#00A5CF]/35 bg-white md:h-10 md:w-10">
+          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[#00A5CF]/40 bg-white md:h-10 md:w-10">
             {logoFailed ? (
               <Shield className="h-5 w-5 text-[#00A5CF]" />
             ) : (
@@ -43,7 +43,7 @@ export function SiteHeader() {
                 src="/images/nissi-logo.png"
                 alt="Nissi School Crest"
                 onError={() => setLogoFailed(true)}
-                className="h-full w-full object-contain p-0.5"
+                className="h-full w-full rounded-full object-cover"
               />
             )}
           </div>
