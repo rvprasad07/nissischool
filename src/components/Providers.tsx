@@ -36,9 +36,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
     if (typeof window === "undefined") return;
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {
-        // Ignore registration errors in unsupported dev contexts
-      });
+      navigator.serviceWorker
+        .register("/sw.js", { updateViaCache: "none" })
+        .catch(() => {
+          // Ignore registration errors in unsupported dev contexts
+        });
     }
 
     if (window.matchMedia("(display-mode: standalone)").matches) {

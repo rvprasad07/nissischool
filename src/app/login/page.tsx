@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { RubberSegment } from "@/components/ui/RubberSegment";
+import { supabase } from "@/lib/supabase";
 
 type RoleTab = "principal" | "student" | "parent";
 
@@ -25,17 +26,18 @@ export default function LoginPage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<RoleTab>("parent");
 
-  // Principal form
-  const [pUser, setPUser] = useState("shyba.mathew");
-  const [pPass, setPPass] = useState("nissi@2026");
+  // Principal form (Real Supabase Auth)
+  const [pUser, setPUser] = useState("");
+  const [pPass, setPPass] = useState("");
   const [showPPass, setShowPPass] = useState(false);
+  const [pLoading, setPLoading] = useState(false);
 
-  // Student form
+  // Student form (UI placeholder for Step 3)
   const [sRoll, setSRoll] = useState("NS-2026-101");
   const [sPass, setSPass] = useState("student123");
   const [showSPass, setShowSPass] = useState(false);
 
-  // Parent OTP form
+  // Parent OTP form (UI placeholder for Step 3)
   const [parentPhone, setParentPhone] = useState("9848011223");
   const [otpSent, setOtpSent] = useState(false);
   const [otpDigits, setOtpDigits] = useState(["", "", "", ""]);
@@ -44,6 +46,8 @@ export default function LoginPage() {
   // Modals
   const [forgotModalOpen, setForgotModalOpen] = useState(false);
   const [forgotContact, setForgotContact] = useState("");
+  const [forgotLoading, setForgotLoading] = useState(false);
+  const [forgotError, setForgotError] = useState<string | null>(null);
   const [forgotDone, setForgotDone] = useState(false);
 
   const [resetModalOpen, setResetModalOpen] = useState(false);
@@ -51,14 +55,98 @@ export default function LoginPage() {
   const [resetOtp, setResetOtp] = useState("");
   const [resetStep, setResetStep] = useState<"request" | "verify" | "done">("request");
 
-  const handlePrincipalSubmit = (e: React.FormEvent) => {
+  const resolveEmailFromIdentifier = async (identifier: string): Promise<string | null> => {
+    const trimmed = identifier.trim();
+    if (!trimmed) return null;
+    if (trimmed.includes("@")) return trimmed;
+
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("email")
+      .ilike("username", trimmed)
+      .maybeSingle();
+
+    if (error || !data?.email) return null;
+    return String(data.email);
+  };
+
+  const handlePrincipalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError(null);
     if (!pUser.trim() || !pPass.trim()) {
-      setAuthError("Please enter your username and password.");
+      setAuthError("Please enter your email/username and password.");
       return;
     }
-    router.push("/principal");
+
+    setPLoading(true);
+    try {
+      const email = await resolveEmailFromIdentifier(pUser);
+      if (!email) {
+        setAuthError("Account not found. Please check your email or username.");
+        setPLoading(false);
+        return;
+      }
+
+      const { data: authData, error: signInError } =
+        await supabase.auth.signInWithPassword({
+          email,
+          password: pPass,
+        });
+
+      if (signInError || !authData.user) {
+        setAuthError(signInError?.message || "Invalid email or password.");
+        setPLoading(false);
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", authData.user.id)
+        .maybeSingle();
+
+      const role = String(profile?.role || "").toLowerCase();
+      if (profileError || (role !== "correspondent" && role !== "principal")) {
+        await supabase.auth.signOut();
+        setAuthError(
+          "Access denied. This portal is restricted to Principal or Correspondent accounts."
+        );
+        setPLoading(false);
+        return;
+      }
+
+      router.push("/principal");
+    } catch {
+      setAuthError("Unable to sign in right now. Please try again.");
+      setPLoading(false);
+    }
+  };
+
+  const handleForgotPasswordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setForgotError(null);
+    setForgotLoading(true);
+    try {
+      const email = await resolveEmailFromIdentifier(forgotContact);
+      if (!email) {
+        setForgotError("Please enter a valid registered email or username.");
+        setForgotLoading(false);
+        return;
+      }
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/login`,
+      });
+      if (error) {
+        setForgotError(error.message);
+        setForgotLoading(false);
+        return;
+      }
+      setForgotDone(true);
+    } catch {
+      setForgotError("Could not send recovery email. Please try again.");
+    } finally {
+      setForgotLoading(false);
+    }
   };
 
   const handleStudentSubmit = (e: React.FormEvent) => {
@@ -106,26 +194,19 @@ export default function LoginPage() {
       <SiteHeader />
 
       <main className="mx-auto max-w-xl px-4 py-10 sm:px-6">
-        {/* Subtle Non-Intrusive Demo Mode Banner */}
+        {/* Subtle Non-Intrusive Demo Mode Banner for Student / Parent preview */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ED6A5A]/40 bg-white px-4 py-3 text-xs">
           <div className="flex items-center gap-2 text-[#4A5B75]">
             <Sparkles className="h-4 w-4 shrink-0 text-[#ED6A5A]" />
             <span>
-              <strong className="text-[#011638]">Demo Mode:</strong> Use OTP{" "}
+              <strong className="text-[#011638]">Parent/Student Preview:</strong> Use OTP{" "}
               <code className="rounded bg-[#FFFFFF] px-1.5 py-0.5 font-semibold text-[#011638]">
                 1234
               </code>{" "}
-              or click Quick Enter.
+              or quick preview links.
             </span>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => router.push("/principal")}
-              className="rounded-full border border-[#00A5CF]/35 bg-[#FFFFFF] px-2.5 py-1 font-semibold text-[#011638] hover:border-[#ED6A5A]"
-            >
-              Principal
-            </button>
             <button
               type="button"
               onClick={() => router.push("/staff")}
@@ -200,14 +281,14 @@ export default function LoginPage() {
             <form onSubmit={handlePrincipalSubmit} className="mt-6 space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-[#011638]">
-                  Username
+                  Email or Username
                 </label>
                 <input
                   type="text"
                   value={pUser}
                   onChange={(e) => setPUser(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-3 text-sm outline-none focus:border-[#ED6A5A]"
-                  placeholder="Enter Principal username"
+                  placeholder="e.g. nissi.kids@gmail.com or principal"
                 />
               </div>
 
@@ -243,6 +324,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => {
                     setForgotDone(false);
+                    setForgotError(null);
                     setForgotModalOpen(true);
                   }}
                   className="font-semibold text-[#ED6A5A] hover:underline"
@@ -260,11 +342,12 @@ export default function LoginPage() {
 
               <button
                 type="submit"
+                disabled={pLoading}
                 data-cursor="pointer"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#011638] py-3 text-sm font-semibold text-[#FFFFFF] transition-transform hover:scale-[1.01]"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#011638] py-3 text-sm font-semibold text-[#FFFFFF] transition-transform hover:scale-[1.01] disabled:opacity-65"
               >
                 <KeyRound className="h-4 w-4 text-[#ED6A5A]" />
-                Sign In to Principal Command Center
+                {pLoading ? "Signing In..." : "Sign In to Principal Command Center"}
               </button>
             </form>
           )}
@@ -424,8 +507,8 @@ export default function LoginPage() {
                 <div className="flex items-start gap-3 rounded-2xl bg-emerald-50 p-4 text-xs text-emerald-800">
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
                   <p>
-                    Simulated recovery link and temporary code sent to{" "}
-                    <strong>{forgotContact || "registered school contact"}</strong>.
+                    Password reset email sent to{" "}
+                    <strong>{forgotContact}</strong>. Please check your inbox.
                   </p>
                 </div>
                 <button
@@ -438,29 +521,32 @@ export default function LoginPage() {
               </div>
             ) : (
               <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setForgotDone(true);
-                }}
+                onSubmit={handleForgotPasswordSubmit}
                 className="mt-4 space-y-4"
               >
                 <p className="text-xs leading-relaxed text-[#4A5B75]">
-                  Enter your registered school email or mobile number to receive a
-                  recovery link.
+                  Enter your registered Principal/Correspondent email or username
+                  to receive a Supabase password reset link.
                 </p>
+                {forgotError && (
+                  <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+                    {forgotError}
+                  </div>
+                )}
                 <input
                   type="text"
                   required
                   value={forgotContact}
                   onChange={(e) => setForgotContact(e.target.value)}
-                  placeholder="Email or 10-digit mobile number"
+                  placeholder="nissi.kids@gmail.com or principal"
                   className="w-full rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
                 />
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-[#011638] py-2.5 text-sm font-semibold text-white"
+                  disabled={forgotLoading}
+                  className="w-full rounded-full bg-[#011638] py-2.5 text-sm font-semibold text-white disabled:opacity-65"
                 >
-                  Send Recovery Link
+                  {forgotLoading ? "Sending..." : "Send Recovery Link"}
                 </button>
               </form>
             )}

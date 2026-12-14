@@ -31,7 +31,7 @@ export default function StaffWorkspacePage() {
     submitLeaveRequest,
   } = useSchoolStore();
 
-  const currentTeacher = data.staff[1] ?? data.staff[0];
+  const currentTeacher = data.staff[1] ?? data.staff[0] ?? null;
 
   // Log Period & Topic state
   const [periodGrade, setPeriodGrade] = useState<GradeLevel>("Class V");
@@ -46,7 +46,8 @@ export default function StaffWorkspacePage() {
   const [hwSaved, setHwSaved] = useState(false);
 
   // Test Marks state
-  const [markStudentId, setMarkStudentId] = useState(data.students[0]?.id ?? "");
+  const [markStudentId, setMarkStudentId] = useState("");
+  const activeMarkStudentId = markStudentId || data.students[0]?.id || "";
   const [markSubject, setMarkSubject] = useState<SubjectName>("Mathematics");
   const [markScore, setMarkScore] = useState("92");
   const [markSaved, setMarkSaved] = useState(false);
@@ -60,7 +61,7 @@ export default function StaffWorkspacePage() {
     e.preventDefault();
     if (!topicText.trim()) return;
     logPeriodAndTopic({
-      staffId: currentTeacher.id,
+      staffId: currentTeacher?.id ?? "staff-unassigned",
       grade: periodGrade,
       subject: periodSubject,
       topic: topicText.trim(),
@@ -77,7 +78,7 @@ export default function StaffWorkspacePage() {
       grade: hwGrade,
       subject: hwSubject,
       note: hwNote.trim(),
-      teacher: currentTeacher.name,
+      teacher: currentTeacher?.name ?? "Class Teacher",
     });
     setHwNote("");
     setHwSaved(true);
@@ -87,15 +88,15 @@ export default function StaffWorkspacePage() {
   const handleUpdateMark = (e: React.FormEvent) => {
     e.preventDefault();
     const numeric = Number(markScore);
-    if (!markStudentId || Number.isNaN(numeric)) return;
-    updateStudentMark(markStudentId, markSubject, numeric);
+    if (!activeMarkStudentId || Number.isNaN(numeric)) return;
+    updateStudentMark(activeMarkStudentId, markSubject, numeric);
     setMarkSaved(true);
     setTimeout(() => setMarkSaved(false), 3000);
   };
 
   const handleLeaveSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!leaveReason.trim()) return;
+    if (!currentTeacher || !leaveReason.trim()) return;
     submitLeaveRequest({
       staffId: currentTeacher.id,
       staffName: currentTeacher.name,
@@ -118,11 +119,14 @@ export default function StaffWorkspacePage() {
               Teacher Daily Workspace
             </p>
             <h1 className="font-heading mt-1 text-2xl font-bold text-[#011638] sm:text-3xl">
-              Welcome, {currentTeacher.name}
+              {currentTeacher
+                ? `Welcome, ${currentTeacher.name}`
+                : "Teacher Daily Workspace"}
             </h1>
             <p className="mt-1 text-sm text-[#4A5B75]">
-              {currentTeacher.role} • All updates sync live to Principal & Parent
-              portals.
+              {currentTeacher
+                ? `${currentTeacher.role} • All updates sync live to Principal & Parent portals.`
+                : "No staff profile selected yet — add staff in the Principal Portal."}
             </p>
           </div>
           <div className="flex gap-2">
@@ -158,7 +162,23 @@ export default function StaffWorkspacePage() {
             </div>
 
             <div className="mt-4 space-y-2.5">
-              {data.students.map((student) => (
+              {data.students.length === 0 ? (
+                <div className="rounded-2xl border border-[#00A5CF]/35 bg-[#FFFFFF] p-6 text-center">
+                  <p className="text-sm font-bold text-[#011638]">
+                    No students enrolled yet
+                  </p>
+                  <p className="mt-1 text-xs text-[#4A5B75]">
+                    Enroll students in the Principal Portal to take 1-tap daily attendance.
+                  </p>
+                  <Link
+                    href="/principal"
+                    className="mt-4 inline-flex items-center rounded-full bg-[#011638] px-4 py-2 text-xs font-semibold text-white"
+                  >
+                    Add Student
+                  </Link>
+                </div>
+              ) : (
+                data.students.map((student) => (
                 <div
                   key={student.id}
                   className="flex items-center justify-between rounded-2xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-4 py-3"
@@ -190,7 +210,8 @@ export default function StaffWorkspacePage() {
                     </button>
                   </div>
                 </div>
-              ))}
+                ))
+              )}
             </div>
           </section>
 
@@ -329,57 +350,74 @@ export default function StaffWorkspacePage() {
               Updates the student&apos;s live Progress Report in the Parent Portal.
             </p>
 
-            <form onSubmit={handleUpdateMark} className="mt-4 space-y-3">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <select
-                  value={markStudentId}
-                  onChange={(e) => setMarkStudentId(e.target.value)}
-                  className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
+            {data.students.length === 0 ? (
+              <div className="mt-4 rounded-2xl border border-[#00A5CF]/35 bg-[#FFFFFF] p-6 text-center">
+                <p className="text-sm font-bold text-[#011638]">
+                  No students enrolled yet
+                </p>
+                <p className="mt-1 text-xs text-[#4A5B75]">
+                  Add a student first to enter test marks and update progress cards.
+                </p>
+                <Link
+                  href="/principal"
+                  className="mt-4 inline-flex items-center rounded-full bg-[#011638] px-4 py-2 text-xs font-semibold text-white"
                 >
-                  {data.students.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.name} ({s.grade})
-                    </option>
-                  ))}
-                </select>
-                <select
-                  value={markSubject}
-                  onChange={(e) => setMarkSubject(e.target.value as SubjectName)}
-                  className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
-                >
-                  {SUBJECTS.map((sub) => (
-                    <option key={sub} value={sub}>
-                      {sub}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  type="number"
-                  min={0}
-                  max={100}
-                  required
-                  value={markScore}
-                  onChange={(e) => setMarkScore(e.target.value)}
-                  placeholder="Marks / 100"
-                  className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-sm font-bold outline-none focus:border-[#ED6A5A]"
-                />
+                  Add Student
+                </Link>
               </div>
+            ) : (
+              <form onSubmit={handleUpdateMark} className="mt-4 space-y-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <select
+                    value={activeMarkStudentId}
+                    onChange={(e) => setMarkStudentId(e.target.value)}
+                    className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
+                  >
+                    {data.students.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name} ({s.grade})
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    value={markSubject}
+                    onChange={(e) => setMarkSubject(e.target.value as SubjectName)}
+                    className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
+                  >
+                    {SUBJECTS.map((sub) => (
+                      <option key={sub} value={sub}>
+                        {sub}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="number"
+                    min={0}
+                    max={100}
+                    required
+                    value={markScore}
+                    onChange={(e) => setMarkScore(e.target.value)}
+                    placeholder="Marks / 100"
+                    className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-sm font-bold outline-none focus:border-[#ED6A5A]"
+                  />
+                </div>
 
-              <div className="flex items-center justify-between">
-                <button
-                  type="submit"
-                  data-cursor="pointer"
-                  className="rounded-full bg-[#011638] px-5 py-2.5 text-xs font-semibold text-white"
-                >
-                  Save Test Mark
-                </button>
-                {markSaved && (
-                  <span className="text-xs font-semibold text-emerald-700">
-                    Progress card updated!
-                  </span>
-                )}
-              </div>
-            </form>
+                <div className="flex items-center justify-between">
+                  <button
+                    type="submit"
+                    data-cursor="pointer"
+                    className="rounded-full bg-[#011638] px-5 py-2.5 text-xs font-semibold text-white"
+                  >
+                    Save Test Mark
+                  </button>
+                  {markSaved && (
+                    <span className="text-xs font-semibold text-emerald-700">
+                      Progress card updated!
+                    </span>
+                  )}
+                </div>
+              </form>
+            )}
           </section>
 
           {/* 5. Self Attendance & Leave Request Card */}
@@ -391,52 +429,71 @@ export default function StaffWorkspacePage() {
                   My Attendance & Leave Request
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={() => toggleStaffPresence(currentTeacher.id)}
-                className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
-                  currentTeacher.present
-                    ? "bg-emerald-100 text-emerald-800"
-                    : "bg-rose-100 text-rose-800"
-                }`}
-              >
-                {currentTeacher.present ? "Marked Present" : "Marked Absent"}
-              </button>
+              {currentTeacher && (
+                <button
+                  type="button"
+                  onClick={() => toggleStaffPresence(currentTeacher.id)}
+                  className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
+                    currentTeacher.present
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "bg-rose-100 text-rose-800"
+                  }`}
+                >
+                  {currentTeacher.present ? "Marked Present" : "Marked Absent"}
+                </button>
+              )}
             </div>
 
-            <form onSubmit={handleLeaveSubmit} className="mt-4 space-y-3">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <input
-                  type="date"
-                  value={leaveDate}
-                  onChange={(e) => setLeaveDate(e.target.value)}
-                  className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
-                />
-                <input
-                  type="text"
-                  required
-                  value={leaveReason}
-                  onChange={(e) => setLeaveReason(e.target.value)}
-                  placeholder="Reason for leave"
-                  className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
-                />
-              </div>
-
-              <div className="flex items-center justify-between">
-                <button
-                  type="submit"
-                  data-cursor="pointer"
-                  className="rounded-full border border-[#011638] bg-white px-5 py-2 text-xs font-semibold text-[#011638] hover:bg-[#011638] hover:text-white"
+            {!currentTeacher ? (
+              <div className="mt-4 rounded-2xl border border-[#00A5CF]/35 bg-[#FFFFFF] p-6 text-center">
+                <p className="text-sm font-bold text-[#011638]">
+                  No staff profile added yet
+                </p>
+                <p className="mt-1 text-xs text-[#4A5B75]">
+                  Add your staff profile in the Principal Portal to mark attendance and request leave.
+                </p>
+                <Link
+                  href="/principal"
+                  className="mt-4 inline-flex items-center rounded-full bg-[#011638] px-4 py-2 text-xs font-semibold text-white"
                 >
-                  Submit Leave Request
-                </button>
-                {leaveSaved && (
-                  <span className="text-xs font-semibold text-emerald-700">
-                    Sent to Principal!
-                  </span>
-                )}
+                  Add Staff Member
+                </Link>
               </div>
-            </form>
+            ) : (
+              <form onSubmit={handleLeaveSubmit} className="mt-4 space-y-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <input
+                    type="date"
+                    value={leaveDate}
+                    onChange={(e) => setLeaveDate(e.target.value)}
+                    className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold outline-none focus:border-[#ED6A5A]"
+                  />
+                  <input
+                    type="text"
+                    required
+                    value={leaveReason}
+                    onChange={(e) => setLeaveReason(e.target.value)}
+                    placeholder="Reason for leave"
+                    className="rounded-xl border border-[#00A5CF]/35 bg-[#FFFFFF] px-3.5 py-2.5 text-sm outline-none focus:border-[#ED6A5A]"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <button
+                    type="submit"
+                    data-cursor="pointer"
+                    className="rounded-full border border-[#011638] bg-white px-5 py-2 text-xs font-semibold text-[#011638] hover:bg-[#011638] hover:text-white"
+                  >
+                    Submit Leave Request
+                  </button>
+                  {leaveSaved && (
+                    <span className="text-xs font-semibold text-emerald-700">
+                      Sent to Principal!
+                    </span>
+                  )}
+                </div>
+              </form>
+            )}
           </section>
         </div>
       </main>

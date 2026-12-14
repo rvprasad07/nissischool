@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useSchoolStore } from "@/lib/mockStore";
 import { StatusMark } from "@/components/ui/StatusMark";
+import { PublishedActivitiesSection } from "@/components/kids/PublishedActivitiesSection";
 
 type QuizTopic = "Maths" | "Science" | "GK" | "Computer Basics";
 
@@ -291,19 +292,28 @@ export default function KidsZonePage() {
                 Your Unlocked Badges
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
-                {data.kids.unlockedBadges.map((badge) => (
-                  <span
-                    key={badge}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#34D399] bg-[#ECFDF5] px-3 py-1 text-xs font-extrabold text-[#065F46]"
-                  >
-                    <StatusMark status="done" size={18} />
-                    {badge}
-                  </span>
-                ))}
+                {data.kids.unlockedBadges.length === 0 ? (
+                  <p className="text-xs font-semibold text-[#475569]">
+                    No badges unlocked yet — complete a quiz or tech match below to earn your first badge!
+                  </p>
+                ) : (
+                  data.kids.unlockedBadges.map((badge) => (
+                    <span
+                      key={badge}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#34D399] bg-[#ECFDF5] px-3 py-1 text-xs font-extrabold text-[#065F46]"
+                    >
+                      <StatusMark status="done" size={18} />
+                      {badge}
+                    </span>
+                  ))
+                )}
               </div>
             </div>
           </div>
         </motion.section>
+
+        {/* 0. LIVE SUPABASE TEACHER-PUBLISHED ACTIVITIES */}
+        <PublishedActivitiesSection onEarnStars={addKidsStars} />
 
         {/* 1. INTERACTIVE QUIZ ARENA */}
         <section className="mt-8 rounded-3xl border-2 border-[#BAE6FD] bg-white p-6 shadow-sm sm:p-8">

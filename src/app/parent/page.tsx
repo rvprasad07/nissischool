@@ -36,10 +36,47 @@ export default function ParentPortalPage() {
   const averageMarks = useMemo(() => {
     if (!child) return 0;
     const vals = Object.values(child.marks);
-    return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+    return vals.length
+      ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length)
+      : 0;
   }, [child]);
 
-  if (!child) return null;
+  if (!child) {
+    return (
+      <div className="min-h-screen bg-[#FFFFFF] text-[#011638]">
+        <SiteHeader />
+        <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="glass-light rounded-3xl p-8 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ED6A5A]">
+              Parent Companion Portal
+            </p>
+            <h1 className="font-heading mt-2 text-2xl font-bold text-[#011638] sm:text-3xl">
+              No student profiles linked yet
+            </h1>
+            <p className="mt-2 text-sm text-[#4A5B75]">
+              Once a student is enrolled, you will see daily attendance, homework,
+              test marks, and upcoming school dates here.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/principal"
+                className="rounded-full bg-[#011638] px-5 py-2.5 text-xs font-semibold text-white"
+              >
+                Add Student in Principal Portal
+              </Link>
+              <Link
+                href="/kids"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/50 bg-[#F0F9FF] px-5 py-2.5 text-xs font-semibold text-[#0369A1]"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[#FACC15]" />
+                Open Kids Zone
+              </Link>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#011638]">
@@ -270,27 +307,33 @@ export default function ParentPortalPage() {
             </div>
 
             <div className="mt-4 space-y-3">
-              {data.calendar.map((ev) => (
-                <div
-                  key={ev.id}
-                  className="flex items-start justify-between gap-4 rounded-2xl border border-[#00A5CF]/35 bg-[#FFFFFF] p-4"
-                >
-                  <div>
-                    <span className="inline-block rounded-full border border-[#00A5CF]/35 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#ED6A5A]">
-                      {ev.category}
+              {data.calendar.length === 0 ? (
+                <p className="rounded-2xl border border-[#00A5CF]/35 bg-[#FFFFFF] p-4 text-xs text-[#4A5B75]">
+                  No upcoming events or holidays scheduled yet.
+                </p>
+              ) : (
+                data.calendar.map((ev) => (
+                  <div
+                    key={ev.id}
+                    className="flex items-start justify-between gap-4 rounded-2xl border border-[#00A5CF]/35 bg-[#FFFFFF] p-4"
+                  >
+                    <div>
+                      <span className="inline-block rounded-full border border-[#00A5CF]/35 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#ED6A5A]">
+                        {ev.category}
+                      </span>
+                      <h3 className="mt-1 text-sm font-bold text-[#011638]">
+                        {ev.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-[#4A5B75]">
+                        {ev.description}
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-xs font-bold text-[#011638]">
+                      {ev.date}
                     </span>
-                    <h3 className="mt-1 text-sm font-bold text-[#011638]">
-                      {ev.title}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-[#4A5B75]">
-                      {ev.description}
-                    </p>
                   </div>
-                  <span className="shrink-0 text-xs font-bold text-[#011638]">
-                    {ev.date}
-                  </span>
-                </div>
-              ))}
+                ))
+              )}
             </div>
           </div>
         </div>
