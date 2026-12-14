@@ -220,6 +220,7 @@ export default function PrincipalPage() {
     try {
       const { error } = await supabase.from("students").insert({
         roll_no: stuRoll.trim(),
+        admission_no: stuRoll.trim(),
         name: stuName.trim(),
         grade: stuGrade,
         parent_name: stuParent.trim() || null,

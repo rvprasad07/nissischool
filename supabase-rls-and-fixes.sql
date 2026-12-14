@@ -1,15 +1,30 @@
 -- Run this once in Supabase -> SQL Editor to fix RLS policies and legacy column constraints.
 
--- 1. Fix legacy NOT NULL on calendar_events.event_type (if present)
+-- 1. Drop NOT NULL on all legacy/non-PK columns across all 9 tables so inserts never fail on unmapped columns
 DO $$
+DECLARE
+  col record;
 BEGIN
-  IF EXISTS (
-    SELECT 1 FROM information_schema.columns
-    WHERE table_schema = 'public' AND table_name = 'calendar_events' AND column_name = 'event_type'
-  ) THEN
-    ALTER TABLE public.calendar_events ALTER COLUMN event_type DROP NOT NULL;
-    ALTER TABLE public.calendar_events ALTER COLUMN event_type SET DEFAULT 'Celebration';
-  END IF;
+  FOR col IN
+    SELECT table_name, column_name
+    FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND is_nullable = 'NO'
+      AND column_name <> 'id'
+      AND table_name IN (
+        'site_content',
+        'site_media',
+        'kids_activities',
+        'students',
+        'attendance',
+        'homework',
+        'syllabus_logs',
+        'marks',
+        'calendar_events'
+      )
+  LOOP
+    EXECUTE format('ALTER TABLE public.%I ALTER COLUMN %I DROP NOT NULL;', col.table_name, col.column_name);
+  END LOOP;
 END $$;
 
 -- 2. Helper function to check Principal / Correspondent role
