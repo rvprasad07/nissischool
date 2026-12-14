@@ -286,12 +286,20 @@ export default function PrincipalPage() {
         if (error) throw error;
         setEditingId(null);
       } else {
-        const { error } = await supabase.from("calendar_events").insert({
+        const baseEvent = {
           title: evTitle.trim(),
           event_date: evDate,
           category: evCategory,
           description: evDesc.trim() || null,
-        });
+        };
+        let { error } = await supabase.from("calendar_events").insert(baseEvent);
+        if (error && error.message?.includes("calendar_events_event_type_check")) {
+          const retry = await supabase.from("calendar_events").insert({
+            ...baseEvent,
+            event_type: evCategory.toLowerCase(),
+          });
+          error = retry.error;
+        }
         if (error) throw error;
       }
       setEvTitle("");

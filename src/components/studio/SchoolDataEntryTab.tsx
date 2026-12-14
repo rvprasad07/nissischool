@@ -154,12 +154,20 @@ export function SchoolDataEntryTab() {
     e.preventDefault();
     if (!evTitle.trim()) return;
     setErrorMsg(null);
-    const { error } = await supabase.from("calendar_events").insert({
+    const baseEvent = {
       title: evTitle.trim(),
       event_date: evDate,
       category: evCategory,
       description: evDesc.trim() || null,
-    });
+    };
+    let { error } = await supabase.from("calendar_events").insert(baseEvent);
+    if (error && error.message?.includes("calendar_events_event_type_check")) {
+      const retry = await supabase.from("calendar_events").insert({
+        ...baseEvent,
+        event_type: evCategory.toLowerCase(),
+      });
+      error = retry.error;
+    }
     if (error) return setErrorMsg(error.message);
     setEvTitle("");
     setEvDesc("");
