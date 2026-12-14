@@ -1,5 +1,8 @@
 -- Run this once in Supabase -> SQL Editor to fix RLS policies and legacy column constraints.
 
+-- 0. Drop legacy check constraint on calendar_events.event_type if present
+ALTER TABLE public.calendar_events DROP CONSTRAINT IF EXISTS calendar_events_event_type_check;
+
 -- 1. Drop NOT NULL on all legacy/non-PK columns across all 9 tables so inserts never fail on unmapped columns
 DO $$
 DECLARE

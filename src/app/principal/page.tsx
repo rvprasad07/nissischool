@@ -280,7 +280,6 @@ export default function PrincipalPage() {
             title: evTitle.trim(),
             event_date: evDate,
             category: evCategory,
-            event_type: evCategory,
             description: evDesc.trim() || null,
           })
           .eq("id", editingId);
@@ -291,7 +290,6 @@ export default function PrincipalPage() {
           title: evTitle.trim(),
           event_date: evDate,
           category: evCategory,
-          event_type: evCategory,
           description: evDesc.trim() || null,
         });
         if (error) throw error;

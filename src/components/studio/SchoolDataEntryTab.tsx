@@ -158,7 +158,6 @@ export function SchoolDataEntryTab() {
       title: evTitle.trim(),
       event_date: evDate,
       category: evCategory,
-      event_type: evCategory,
       description: evDesc.trim() || null,
     });
     if (error) return setErrorMsg(error.message);
