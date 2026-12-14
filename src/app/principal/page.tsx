@@ -1009,24 +1009,26 @@ export default function PrincipalPage() {
                             </p>
                           )}
                         </div>
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => startEditEvent(ev)}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#011638]"
-                          >
-                            <Edit3 className="h-3.5 w-3.5 text-[#ED6A5A]" />
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteEvent(ev.id)}
-                            aria-label="Delete event"
-                            className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
+                        {isExecutive && (
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => startEditEvent(ev)}
+                              className="inline-flex items-center gap-1 rounded-full border border-[#00A5CF]/35 bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#011638]"
+                            >
+                              <Edit3 className="h-3.5 w-3.5 text-[#ED6A5A]" />
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteEvent(ev.id)}
+                              aria-label="Delete event"
+                              className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        )}
                       </div>
                     ))
                   )}

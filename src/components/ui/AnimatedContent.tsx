@@ -15,8 +15,8 @@ interface AnimatedContentProps {
 }
 
 export function AnimatedContent({
-  distance = 50,
-  duration = 0.7,
+  distance = 28,
+  duration = 0.5,
   stagger = 0,
   once = true,
   blur = 0,
@@ -28,7 +28,7 @@ export function AnimatedContent({
     <motion.div
       initial={{
         opacity: 0,
-        y: distance,
+        y: Math.min(distance, 30),
         ...(blur > 0 ? { filter: `blur(${blur}px)` } : {}),
       }}
       whileInView={{
@@ -36,13 +36,13 @@ export function AnimatedContent({
         y: 0,
         ...(blur > 0 ? { filter: "blur(0px)" } : {}),
       }}
-      viewport={{ once, amount: 0.12 }}
+      viewport={{ once, amount: 0.08 }}
       transition={{
-        duration,
+        duration: Math.min(duration, 0.55),
         delay: delay + stagger,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`will-change-transform ${className}`}
+      className={className}
     >
       {children}
     </motion.div>
