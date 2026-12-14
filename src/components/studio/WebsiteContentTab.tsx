@@ -15,6 +15,7 @@ import { siteConfig } from "@/lib/siteConfig";
 import {
   supabase,
   uploadToMediaBucket,
+  getErrorMessage,
   SiteContentData,
   BrochureItem,
   CustomSectionItem,
@@ -209,7 +210,7 @@ export function WebsiteContentTab() {
       setStatusMsg("Saved & published to live homepage!");
       setTimeout(() => setStatusMsg(null), 4000);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Failed to save site_content.");
+      setErrorMsg(getErrorMessage(err, "Failed to save site_content."));
     } finally {
       setSaving(false);
     }

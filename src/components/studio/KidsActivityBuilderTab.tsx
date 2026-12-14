@@ -12,6 +12,7 @@ import {
 import { GRADE_LEVELS, SUBJECTS } from "@/lib/mockStore";
 import {
   supabase,
+  getErrorMessage,
   KidsActivityRow,
   KidsActivityType,
   KidsActivityPayload,
@@ -195,7 +196,7 @@ export function KidsActivityBuilderTab() {
       await loadActivities();
       setTimeout(() => setSuccessMsg(null), 3000);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Failed to save activity.");
+      setErrorMsg(getErrorMessage(err, "Failed to save activity."));
     } finally {
       setSaving(false);
     }

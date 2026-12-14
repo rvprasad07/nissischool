@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { Upload, Trash2, Save, Image as ImageIcon } from "lucide-react";
-import { supabase, uploadToMediaBucket, SiteMediaRow } from "@/lib/supabase";
+import { supabase, uploadToMediaBucket, getErrorMessage, SiteMediaRow } from "@/lib/supabase";
 
 const GALLERY_CATEGORIES = ["Campus", "Classrooms", "NCC", "Sports", "Events"];
 
@@ -62,7 +62,7 @@ export function MediaManagerTab() {
       setCaption("");
       await loadMedia();
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Photo upload failed.");
+      setErrorMsg(getErrorMessage(err, "Photo upload failed."));
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -83,7 +83,7 @@ export function MediaManagerTab() {
       setEditingId(null);
       await loadMedia();
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Failed to update photo.");
+      setErrorMsg(getErrorMessage(err, "Failed to update photo."));
     }
   };
 

@@ -24,6 +24,7 @@ import { GRADE_LEVELS, GradeLevel } from "@/lib/mockStore";
 import {
   supabase,
   getAuthorizedPrincipalProfile,
+  getErrorMessage,
   ProfileRow,
   StudentRow,
   AttendanceRow,
@@ -233,9 +234,7 @@ export default function PrincipalPage() {
       setShowAddStudent(false);
       await loadSchoolData();
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : "Could not add student."
-      );
+      setActionError(getErrorMessage(err, "Could not add student."));
     } finally {
       setSavingStudent(false);
     }
@@ -263,9 +262,7 @@ export default function PrincipalPage() {
       }
       await loadSchoolData();
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : "Could not update attendance."
-      );
+      setActionError(getErrorMessage(err, "Could not update attendance."));
     }
   };
 
@@ -300,9 +297,7 @@ export default function PrincipalPage() {
       setEvDesc("");
       await loadSchoolData();
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : "Could not save calendar event."
-      );
+      setActionError(getErrorMessage(err, "Could not save calendar event."));
     } finally {
       setSavingEvent(false);
     }
